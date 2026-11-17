@@ -5,7 +5,7 @@
     "div": "East",
     "w": 9.8,
     "l": 7.2,
-    "po_pct": 72.0
+    "po_pct": 72.8
   },
   {
     "abbr": "MIA",
@@ -13,7 +13,7 @@
     "div": "East",
     "w": 7.8,
     "l": 9.2,
-    "po_pct": 38.9
+    "po_pct": 38.5
   },
   {
     "abbr": "NE",
@@ -21,7 +21,7 @@
     "div": "East",
     "w": 9.1,
     "l": 7.9,
-    "po_pct": 58.9
+    "po_pct": 58.5
   },
   {
     "abbr": "NYJ",
@@ -29,7 +29,7 @@
     "div": "East",
     "w": 6.5,
     "l": 10.5,
-    "po_pct": 19.5
+    "po_pct": 18.9
   },
   {
     "abbr": "BAL",
@@ -59,9 +59,9 @@
     "abbr": "PIT",
     "conf": "AFC",
     "div": "North",
-    "w": 9.0,
-    "l": 8.0,
-    "po_pct": 52.2
+    "w": 8.9,
+    "l": 8.1,
+    "po_pct": 51.1
   },
   {
     "abbr": "HOU",
@@ -69,7 +69,7 @@
     "div": "South",
     "w": 9.7,
     "l": 7.3,
-    "po_pct": 64.4
+    "po_pct": 65.6
   },
   {
     "abbr": "IND",
@@ -77,23 +77,23 @@
     "div": "South",
     "w": 8.1,
     "l": 8.9,
-    "po_pct": 37.0
+    "po_pct": 36.3
   },
   {
     "abbr": "JAX",
     "conf": "AFC",
     "div": "South",
-    "w": 9.0,
-    "l": 8.0,
-    "po_pct": 49.5
+    "w": 8.9,
+    "l": 8.1,
+    "po_pct": 49.2
   },
   {
     "abbr": "TEN",
     "conf": "AFC",
     "div": "South",
-    "w": 6.4,
-    "l": 10.6,
-    "po_pct": 13.6
+    "w": 6.5,
+    "l": 10.5,
+    "po_pct": 14.3
   },
   {
     "abbr": "DEN",
@@ -101,15 +101,15 @@
     "div": "West",
     "w": 9.8,
     "l": 7.2,
-    "po_pct": 63.1
+    "po_pct": 63.8
   },
   {
     "abbr": "KC",
     "conf": "AFC",
     "div": "West",
-    "w": 8.7,
-    "l": 8.3,
-    "po_pct": 42.6
+    "w": 8.6,
+    "l": 8.4,
+    "po_pct": 42.3
   },
   {
     "abbr": "LV",
@@ -117,7 +117,7 @@
     "div": "West",
     "w": 6.3,
     "l": 10.7,
-    "po_pct": 12.4
+    "po_pct": 12.0
   },
   {
     "abbr": "LAC",
@@ -125,15 +125,15 @@
     "div": "West",
     "w": 8.7,
     "l": 8.3,
-    "po_pct": 40.8
+    "po_pct": 41.6
   },
   {
     "abbr": "DAL",
     "conf": "NFC",
     "div": "East",
-    "w": 8.3,
-    "l": 8.7,
-    "po_pct": 45.5
+    "w": 8.4,
+    "l": 8.6,
+    "po_pct": 45.8
   },
   {
     "abbr": "NYG",
@@ -149,15 +149,15 @@
     "div": "East",
     "w": 10.2,
     "l": 6.8,
-    "po_pct": 71.7
+    "po_pct": 71.6
   },
   {
     "abbr": "WAS",
     "conf": "NFC",
     "div": "East",
-    "w": 8.1,
-    "l": 8.9,
-    "po_pct": 37.0
+    "w": 8.0,
+    "l": 9.0,
+    "po_pct": 36.9
   },
   {
     "abbr": "CHI",
@@ -165,15 +165,15 @@
     "div": "North",
     "w": 8.4,
     "l": 8.6,
-    "po_pct": 40.7
+    "po_pct": 42.0
   },
   {
     "abbr": "DET",
     "conf": "NFC",
     "div": "North",
-    "w": 9.9,
-    "l": 7.1,
-    "po_pct": 64.0
+    "w": 9.8,
+    "l": 7.2,
+    "po_pct": 63.2
   },
   {
     "abbr": "GB",
@@ -181,23 +181,23 @@
     "div": "North",
     "w": 8.8,
     "l": 8.2,
-    "po_pct": 44.6
+    "po_pct": 44.8
   },
   {
     "abbr": "MIN",
     "conf": "NFC",
     "div": "North",
-    "w": 9.4,
-    "l": 7.6,
-    "po_pct": 52.4
+    "w": 9.3,
+    "l": 7.7,
+    "po_pct": 52.7
   },
   {
     "abbr": "ATL",
     "conf": "NFC",
     "div": "South",
-    "w": 8.4,
-    "l": 8.6,
-    "po_pct": 42.9
+    "w": 8.3,
+    "l": 8.7,
+    "po_pct": 42.3
   },
   {
     "abbr": "CAR",
@@ -205,7 +205,7 @@
     "div": "South",
     "w": 7.4,
     "l": 9.6,
-    "po_pct": 26.3
+    "po_pct": 25.4
   },
   {
     "abbr": "NO",
@@ -213,7 +213,7 @@
     "div": "South",
     "w": 8.0,
     "l": 9.0,
-    "po_pct": 32.6
+    "po_pct": 32.8
   },
   {
     "abbr": "TB",
@@ -221,23 +221,23 @@
     "div": "South",
     "w": 8.5,
     "l": 8.5,
-    "po_pct": 38.9
+    "po_pct": 39.1
   },
   {
     "abbr": "ARI",
     "conf": "NFC",
     "div": "West",
-    "w": 6.5,
-    "l": 10.5,
+    "w": 6.6,
+    "l": 10.4,
     "po_pct": 12.6
   },
   {
     "abbr": "LA",
     "conf": "NFC",
     "div": "West",
-    "w": 9.7,
-    "l": 7.3,
-    "po_pct": 54.3
+    "w": 9.6,
+    "l": 7.4,
+    "po_pct": 53.9
   },
   {
     "abbr": "SF",
@@ -245,7 +245,7 @@
     "div": "West",
     "w": 9.4,
     "l": 7.6,
-    "po_pct": 47.2
+    "po_pct": 47.7
   },
   {
     "abbr": "SEA",
@@ -253,6 +253,6 @@
     "div": "West",
     "w": 10.6,
     "l": 6.4,
-    "po_pct": 66.5
+    "po_pct": 66.4
   }
 ]
