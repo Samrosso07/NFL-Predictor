@@ -1525,130 +1525,130 @@
       "away": "IND",
       "homePct": 68,
       "awayPct": 32,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
+      "jugado": true,
+      "homeScore": 26.0,
+      "awayScore": 3.0,
+      "acierto": true
     },
     {
       "home": "BUF",
       "away": "MIA",
       "homePct": 70,
       "awayPct": 30,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
+      "jugado": true,
+      "homeScore": 26.0,
+      "awayScore": 9.0,
+      "acierto": true
     },
     {
       "home": "CAR",
       "away": "BAL",
       "homePct": 50,
       "awayPct": 50,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
+      "jugado": true,
+      "homeScore": 35.0,
+      "awayScore": 33.0,
+      "acierto": false
     },
     {
       "home": "CHI",
       "away": "NO",
       "homePct": 66,
       "awayPct": 34,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
+      "jugado": true,
+      "homeScore": 21.0,
+      "awayScore": 13.0,
+      "acierto": true
     },
     {
       "home": "DAL",
       "away": "TEN",
       "homePct": 70,
       "awayPct": 30,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
+      "jugado": true,
+      "homeScore": 51.0,
+      "awayScore": 30.0,
+      "acierto": true
     },
     {
       "home": "DET",
       "away": "TB",
       "homePct": 66,
       "awayPct": 34,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
+      "jugado": true,
+      "homeScore": 31.0,
+      "awayScore": 21.0,
+      "acierto": true
     },
     {
       "home": "KC",
       "away": "ARI",
       "homePct": 71,
       "awayPct": 29,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
-    },
-    {
-      "home": "NYG",
-      "away": "JAX",
-      "homePct": 46,
-      "awayPct": 54,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
-    },
-    {
-      "home": "LAC",
-      "away": "NYJ",
-      "homePct": 73,
-      "awayPct": 27,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
-    },
-    {
-      "home": "DEN",
-      "away": "LV",
-      "homePct": 77,
-      "awayPct": 23,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
+      "jugado": true,
+      "homeScore": 34.0,
+      "awayScore": 7.0,
+      "acierto": true
     },
     {
       "home": "PHI",
       "away": "PIT",
       "homePct": 65,
       "awayPct": 35,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
+      "jugado": true,
+      "homeScore": 19.0,
+      "awayScore": 16.0,
+      "acierto": true
+    },
+    {
+      "home": "LAC",
+      "away": "NYJ",
+      "homePct": 73,
+      "awayPct": 27,
+      "jugado": true,
+      "homeScore": 24.0,
+      "awayScore": 27.0,
+      "acierto": false
+    },
+    {
+      "home": "DEN",
+      "away": "LV",
+      "homePct": 77,
+      "awayPct": 23,
+      "jugado": true,
+      "homeScore": 38.0,
+      "awayScore": 24.0,
+      "acierto": true
+    },
+    {
+      "home": "NYG",
+      "away": "JAX",
+      "homePct": 46,
+      "awayPct": 54,
+      "jugado": true,
+      "homeScore": 23.0,
+      "awayScore": 18.0,
+      "acierto": false
     },
     {
       "home": "SF",
       "away": "MIN",
       "homePct": 60,
       "awayPct": 40,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
+      "jugado": true,
+      "homeScore": 35.0,
+      "awayScore": 10.0,
+      "acierto": true
     },
     {
       "home": "WAS",
       "away": "CIN",
       "homePct": 58,
       "awayPct": 42,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
+      "jugado": true,
+      "homeScore": 22.0,
+      "awayScore": 20.0,
+      "acierto": true
     }
   ],
   "12": [
