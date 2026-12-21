@@ -28,6 +28,11 @@ COLUMNAS_ELO = [
     "home_score",
     "away_score",
     "result",  # home_score - away_score
+    # QB titular (para el ajuste por QB de 03_modelo_elo.py)
+    "home_qb_id",
+    "away_qb_id",
+    "home_qb_name",
+    "away_qb_name",
 ]
 
 

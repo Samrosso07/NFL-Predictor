@@ -32,10 +32,48 @@ resultado — el mismo enfoque que usó FiveThirtyEight para NFL.
 - **Rating actual:** el Elo se sigue actualizando con cada partido jugado de
   2026 (temporada regular y playoffs), así que los partidos por jugar se
   predicen con el nivel actual de cada equipo, no con el de pretemporada
+- **Ajuste por QB titular:** antes de cada partido, el rating de cada equipo
+  se ajusta según la calidad del QB que va a ser titular (ver abajo)
 - **Ajuste por margen de victoria:** el cambio de rating se escala según qué
   tan grande fue el margen de la victoria (un multiplicador logarítmico sobre
   la diferencia de puntos), en vez de tratar por igual una victoria por 1
   punto y una por 30
+### Ajuste por QB titular
+
+El Elo de un equipo no sabe quién juega de QB: si el titular se lesiona, el
+modelo sigue esperando lo mismo. Al medirlo en 2006-2025, los equipos con un
+QB distinto al habitual ganaron ~13 puntos porcentuales menos de lo que el
+Elo esperaba. Para corregirlo:
+
+- Cada QB tiene su propio rating: el promedio móvil (peso 0.1 al último
+  partido, ≈ últimos 10) de su **VALUE** por partido, una fórmula basada en la
+  que publicó FiveThirtyEight:
+  `−2.2·intentos + 3.7·completos + yardas/5 + 11.3·TD − 14.1·INT − 8·capturas
+  − 1.1·acarreos + 0.6·yardas por tierra + 15.9·TD por tierra`
+- Un QB sin historial empieza en 14 (el VALUE promedio de un debutante)
+- **Ajuste = 3 × (rating del QB titular − rating del QB titular promedio de la
+  liga)** en puntos Elo. Ej.: Brock Purdy ≈ +104, un debutante ≈ −90
+- La probabilidad usa Elo + ajuste, y el Elo del equipo se actualiza con esa
+  probabilidad: perder con el suplente castiga menos porque era más esperable
+- El ajuste también captura los fichajes de QB: un QB que llega con historial
+  en otro equipo trae su rating
+- Para partidos futuros el titular es, en este orden: el de
+  `data/qb_titulares_manual.csv` (opcional, para lesiones que nflverse aún no
+  refleja), el proyectado por nflverse, o el último titular del equipo
+
+Los dos parámetros (3 puntos Elo por punto de VALUE y peso 0.1) se eligieron
+minimizando el Brier en 2006-2019 y se comprobaron en 2020-2025, temporadas
+que no se usaron para elegirlos:
+
+| Brier (menor es mejor) | 2006-2019 (ajuste) | 2020-2025 (prueba) |
+|---|---|---|
+| Elo sin ajuste por QB | 0.2257 | 0.2303 |
+| Elo con ajuste por QB | 0.2189 | 0.2204 |
+
+Mejora el Brier en las 20 temporadas de 2006 a 2025. En playoffs la
+evidencia es mixta: con 232 partidos, empeora en 2006-2019 (0.230 → 0.233)
+y mejora en 2020-2025 (0.222 → 0.219).
+
 ### Simulación Monte Carlo: temporada y playoffs
 
 El resto de la temporada y los playoffs completos se simulan 10,000 veces:
@@ -69,14 +107,18 @@ lanzar una moneda):
 
 | Partidos (2005-2025) | Juegos | Precisión | Brier |
 |---|---|---|---|
-| Temporada regular | 5441 | 61.9% | 0.227 |
-| Todos los playoffs | 243 | 61.3% | 0.230 |
-| Wild Card | 96 | 55.2% | 0.236 |
-| Divisional | 84 | 66.7% | 0.224 |
-| Campeonato de Conferencia | 42 | 71.4% | 0.212 |
-| Super Bowl | 21 | 47.6% | 0.259 |
+| Temporada regular | 5441 | 64.9% | 0.219 |
+| Todos los playoffs | 243 | 63.4% | 0.230 |
+| Wild Card | 96 | 58.3% | 0.232 |
+| Divisional | 84 | 69.0% | 0.225 |
+| Campeonato de Conferencia | 42 | 71.4% | 0.208 |
+| Super Bowl | 21 | 47.6% | 0.284 |
 
-- Precisión temporada 2025: **60.21%**
+- Con ajuste por QB. Sin él: temporada regular 61.9% (Brier 0.227), playoffs
+  61.3% (Brier 0.230)
+- Precisión temporada 2025: **64.44%**
+- Referencia: las casas de apuestas (moneyline de cierre, 2006-2025) aciertan
+  66.4% con Brier 0.211
 - `03_modelo_elo.py` imprime estas métricas actualizadas en cada corrida
 
 ## Funcionalidades de la interfaz
@@ -86,10 +128,11 @@ lanzar una moneda):
 - Tabla de posiciones proyectada, agrupada por conferencia y división, con
   probabilidad de playoffs por equipo
 - Gráfica de evolución del rating Elo de cada equipo a lo largo de 21
-  temporadas (incluye la temporada en curso)
+  temporadas (incluye la temporada en curso y el ajuste por el QB titular de
+  cada partido: se ven las caídas cuando juega un suplente)
 - Pestaña **Playoffs**: partidos oficiales de playoffs con su predicción (y
   ✓/✗ cuando ya se jugaron), bracket proyectado, probabilidad de avanzar por
-  ronda y de ser campeón, Super Bowl más probables, calculadora de
+  ronda y de ser campeón, QB titular de cada equipo con su ajuste, Super Bowl más probables, calculadora de
   enfrentamientos (local / visita / sede neutral) y validación histórica del
   modelo en playoffs
 - Fecha de "última actualización" visible
@@ -105,17 +148,24 @@ Pages se redespliega solo cada vez que el pipeline actualiza los datos.
  
 - **Python** (pandas, numpy) para el modelo, la validación y las
   simulaciones
-- **Datos:** calendario y resultados de [nflverse](https://github.com/nflverse/nfldata)
-  (`games.csv`, leído directo desde GitHub)
+- **Datos:** calendario, resultados y QB titulares de
+  [nflverse](https://github.com/nflverse/nfldata) (`games.csv`) y
+  estadísticas por jugador de
+  [nflverse-data](https://github.com/nflverse/nflverse-data) (`stats_player`),
+  leídos directo desde GitHub
 - **HTML / CSS / JavaScript + Chart.js** para la interfaz
 - **GitHub Actions** para la automatización semanal
 - **GitHub Pages** para el despliegue
 ## Limitaciones y trabajo futuro
  
-- No incorpora lesiones, cambios de roster ni jugadores rookies
+- Del plantel solo se modela el QB: lesiones y fichajes de otras posiciones
+  no se incorporan
+- El QB de partidos a más de una semana se asume igual al último titular, salvo
+  que lo cambies en `data/qb_titulares_manual.csv`
 - Los desempates omiten los pasos basados en puntos (se resuelven por sorteo)
-- **Trabajo futuro:** comparar las predicciones del modelo contra las líneas
-  de apuestas de Vegas, como benchmark adicional de validación
+- **Trabajo futuro:** índice de lesiones del resto del plantel (reportes de
+  lesiones + % de snaps de cada jugador) y cerrar la distancia con las líneas
+  de apuestas (Brier 0.211)
 ## Cómo correrlo localmente
  
 1. Clona este repositorio

@@ -7,16 +7,25 @@ jugado de 2026) y predice cada partido de la temporada 2026:
 - Partidos ya jugados: se guarda la probabilidad que el modelo tenía ANTES
   del partido (rating de ese momento), para poder evaluar si acertó.
 - Partidos por jugar (temporada regular y playoffs ya programados): se usa
-  el rating actual.
+  el rating actual + el ajuste por el QB que se espera que sea titular:
+    1. el que indique data/qb_titulares_manual.csv (si lo llenas tú, p. ej.
+       por una lesión que todavía no refleja nflverse),
+    2. si no, el titular proyectado por nflverse para ese partido,
+    3. si no, el último QB titular del equipo.
 
 También proyecta la tabla de posiciones: victorias reales + victorias
 esperadas en los partidos restantes.
 """
 
+import os
+
 import pandas as pd
 
 TEMPORADA = 2026
 HFA = 65
+# Deben coincidir con 03_modelo_elo.py
+K_QB = 3.0
+PREVIO_QB = 14.0
 
 NFL_ESTRUCTURA = {
     # AFC EAST
@@ -100,23 +109,81 @@ def calcular_elo_actual(df_hist, temporada=TEMPORADA):
     return elo_actual, equipos
 
 
-def predecir_temporada(df_temporada, df_hist, elo_actual, temporada=TEMPORADA):
-    # Probabilidades pre-partido de los juegos ya jugados (calculadas en 03).
-    prob_pre_partido = (
-        df_hist[df_hist["season"] == temporada].set_index("game_id")["prob_local"].to_dict()
-    )
+class AjustesQB:
+    """Ajuste Elo de cada QB (calculado en 03) y QB titular esperado por equipo."""
+
+    def __init__(self, df_ratings_qb, df_hist, df_temporada, ruta_manual):
+        self.ajuste = dict(zip(df_ratings_qb["qb_id"], df_ratings_qb["Ajuste_Elo"]))
+        self.nombre = dict(zip(df_ratings_qb["qb_id"], df_ratings_qb["QB"]))
+        # Referencia de la liga (ajuste 0), para QB sin historial
+        fila = df_ratings_qb.iloc[0]
+        referencia = fila["Rating_VALUE"] - fila["Ajuste_Elo"] / K_QB
+        self.ajuste_sin_historial = round(K_QB * (PREVIO_QB - referencia), 1)
+
+        # Último titular de cada equipo
+        self.titular = {}
+        for _, row in df_hist.iterrows():
+            for lado in ("home", "away"):
+                if pd.notna(row[f"{lado}_qb_id"]):
+                    self.titular[row[f"{lado}_team"]] = row[f"{lado}_qb_id"]
+                    self.nombre.setdefault(row[f"{lado}_qb_id"], row[f"{lado}_qb_name"])
+
+        # Titular proyectado por nflverse en el próximo partido de cada equipo
+        con_proximo = set()
+        for _, row in df_temporada[df_temporada["home_score"].isna()].iterrows():
+            for lado in ("home", "away"):
+                equipo, qb_id = row[f"{lado}_team"], row[f"{lado}_qb_id"]
+                if equipo in con_proximo:
+                    continue
+                con_proximo.add(equipo)
+                if pd.notna(qb_id):
+                    self.titular[equipo] = qb_id
+                    self.nombre.setdefault(qb_id, row[f"{lado}_qb_name"])
+
+        # Titulares manuales (por nombre, tal como aparece en data/nfl_qb_ratings.csv)
+        self.manual = {}
+        if os.path.exists(ruta_manual):
+            por_nombre = {n.lower(): q for q, n in self.nombre.items() if isinstance(n, str)}
+            for _, row in pd.read_csv(ruta_manual, comment="#").iterrows():
+                qb_id = por_nombre.get(str(row["qb"]).strip().lower(), f"manual:{row['qb']}")
+                self.nombre.setdefault(qb_id, row["qb"])
+                self.manual[row["equipo"]] = qb_id
+                print(f"✋ QB titular manual: {row['equipo']} -> {row['qb']}"
+                      + ("" if qb_id in self.ajuste else " (sin historial: ajuste de QB nuevo)"))
+            self.titular.update(self.manual)
+
+    def de(self, qb_id):
+        return self.ajuste.get(qb_id, self.ajuste_sin_historial)
+
+    def qb_partido(self, equipo, qb_proyectado):
+        if equipo in self.manual:
+            return self.manual[equipo]
+        if pd.notna(qb_proyectado):
+            return qb_proyectado
+        return self.titular.get(equipo)
+
+
+def predecir_temporada(df_temporada, df_hist, elo_actual, qbs, temporada=TEMPORADA):
+    # Probabilidades y ajustes pre-partido de los juegos ya jugados (calculados en 03).
+    jugados = df_hist[df_hist["season"] == temporada].set_index("game_id")
 
     predicciones = []
     for _, row in df_temporada.iterrows():
         eq_local = row["home_team"]
         eq_visita = row["away_team"]
 
-        if row["game_id"] in prob_pre_partido:
-            prob_local = prob_pre_partido[row["game_id"]]
+        if row["game_id"] in jugados.index:
+            previo = jugados.loc[row["game_id"]]
+            prob_local = previo["prob_local"]
+            qb_local, qb_visita = previo["home_qb_id"], previo["away_qb_id"]
+            ajuste_local, ajuste_visita = previo["ajuste_qb_local"], previo["ajuste_qb_visita"]
         else:
+            qb_local = qbs.qb_partido(eq_local, row["home_qb_id"])
+            qb_visita = qbs.qb_partido(eq_visita, row["away_qb_id"])
+            ajuste_local, ajuste_visita = qbs.de(qb_local), qbs.de(qb_visita)
             prob_local = calcular_probabilidad(
-                elo_actual.get(eq_local, 1500),
-                elo_actual.get(eq_visita, 1500),
+                elo_actual.get(eq_local, 1500) + ajuste_local,
+                elo_actual.get(eq_visita, 1500) + ajuste_visita,
                 ventaja_local(row["location"]),
             )
 
@@ -128,12 +195,16 @@ def predecir_temporada(df_temporada, df_hist, elo_actual, temporada=TEMPORADA):
             "home_team": eq_local,
             "away_team": eq_visita,
             "location": row["location"],
+            "qb_local": qbs.nombre.get(qb_local),
+            "qb_visita": qbs.nombre.get(qb_visita),
+            "ajuste_qb_local": round(ajuste_local, 1),
+            "ajuste_qb_visita": round(ajuste_visita, 1),
             "prob_local": round(prob_local, 4),
             "prob_visita": round(1 - prob_local, 4),
         })
 
     df_predicciones = pd.DataFrame(predicciones)
-    jugados = df_predicciones["game_id"].isin(prob_pre_partido).sum()
+    jugados = df_predicciones["game_id"].isin(jugados.index).sum()
     print(f"🏈 {len(df_predicciones)} partidos de {temporada} procesados "
           f"({jugados} ya jugados, {len(df_predicciones) - jugados} por jugar).")
     return df_predicciones
@@ -185,16 +256,29 @@ def main(
     ruta_predicciones="data/nfl_predicciones_2026.csv",
     ruta_standings="data/nfl_standings_2026.csv",
     ruta_elo_actual="data/nfl_elo_actual_2026.csv",
+    ruta_ratings_qb="data/nfl_qb_ratings.csv",
+    ruta_qb_manual="data/qb_titulares_manual.csv",
 ):
     df_hist = pd.read_csv(ruta_historico_elo)
-    elo_actual, equipos = calcular_elo_actual(df_hist)
-    pd.DataFrame(
-        sorted(elo_actual.items(), key=lambda x: -x[1]), columns=["Equipo", "Elo"]
-    ).to_csv(ruta_elo_actual, index=False)
-    print("✅ Ratings Elo actuales listos.")
-
     df_2026 = pd.read_csv(ruta_calendario_2026)
-    df_predicciones = predecir_temporada(df_2026, df_hist, elo_actual)
+    elo_actual, equipos = calcular_elo_actual(df_hist)
+    qbs = AjustesQB(pd.read_csv(ruta_ratings_qb), df_hist, df_2026, ruta_qb_manual)
+
+    # Elo = Elo del equipo + ajuste por su QB titular esperado
+    df_elo = pd.DataFrame([
+        {
+            "Equipo": eq,
+            "Elo": round(elo_actual[eq] + qbs.de(qbs.titular.get(eq)), 1),
+            "Elo_Base": elo_actual[eq],
+            "QB": qbs.nombre.get(qbs.titular.get(eq)),
+            "Ajuste_QB": qbs.de(qbs.titular.get(eq)),
+        }
+        for eq in equipos
+    ]).sort_values(by="Elo", ascending=False)
+    df_elo.to_csv(ruta_elo_actual, index=False)
+    print("✅ Ratings Elo actuales (con QB titular) listos.")
+
+    df_predicciones = predecir_temporada(df_2026, df_hist, elo_actual, qbs)
     df_predicciones.to_csv(ruta_predicciones, index=False)
 
     df_standings = calcular_standings(df_predicciones, df_2026, equipos)

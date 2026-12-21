@@ -1,0 +1,9 @@
+# OPCIONAL: fuerza el QB titular de un equipo en todos sus partidos por jugar
+# (temporada regular y playoffs). Úsalo cuando sabes de una lesión o un
+# cambio de titular que nflverse todavía no refleja.
+# - equipo: abreviatura (KC, BUF, SF...)
+# - qb: nombre como aparece en data/nfl_qb_ratings.csv (si no aparece, se
+#   trata como QB sin historial)
+# BORRA la fila cuando ya no aplique: tiene prioridad sobre nflverse.
+# Ejemplo:  KC,Carson Wentz
+equipo,qb
