@@ -17,9 +17,12 @@ MAPEO_EQUIPOS = {
 }
 
 COLUMNAS_ELO = [
+    "game_id",
     "season",
     "week",
     "game_type",
+    "gameday",
+    "location",  # "Home" o "Neutral" (Super Bowl, partidos internacionales)
     "home_team",
     "away_team",
     "home_score",
@@ -55,13 +58,15 @@ def limpiar_datos(
         print(f"En 2026 pero no en histórico: {equipos_2026 - equipos_hist}")
 
     df_historico_elo = df_historico_clean[COLUMNAS_ELO].copy()
-    df_historico_elo = df_historico_elo.sort_values(by=["season", "week"])
+    df_historico_elo = df_historico_elo.sort_values(by=["season", "week"], kind="stable")
 
     antes = len(df_historico_elo)
     df_historico_elo = df_historico_elo.dropna(subset=["home_score", "away_score"])
     print(f"🧹 Partidos eliminados por valores nulos (cancelaciones): {antes - len(df_historico_elo)}")
 
-    df_2026_elo = df_2026_clean[COLUMNAS_ELO].copy()
+    # El calendario 2026 conserva los partidos sin marcador (por jugar) y,
+    # cuando existen, los partidos de playoffs.
+    df_2026_elo = df_2026_clean[COLUMNAS_ELO].sort_values(by=["week"], kind="stable").copy()
 
     df_historico_elo.to_csv(ruta_hist_clean, index=False)
     df_2026_elo.to_csv(ruta_2026_clean, index=False)
