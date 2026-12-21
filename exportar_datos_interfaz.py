@@ -41,10 +41,13 @@ print(f"standings.json generado con {len(standings_dict)} equipos")
 # ------------------------------------------------------------------
 # 3) Cruzar predicciones con marcadores reales (Mejora 1 - Fase H)
 # ------------------------------------------------------------------
-cols_marcador = ['season', 'week', 'home_team', 'away_team', 'home_score', 'away_score']
+# El calendario semanal muestra solo temporada regular; los partidos de
+# playoffs van en la pestaña "Playoffs" (playoffs.json, generado por montecarlo.py)
+predicciones_2026 = predicciones_2026[predicciones_2026['game_type'] == 'REG']
+cols_marcador = ['game_id', 'home_score', 'away_score']
 predicciones_2026 = predicciones_2026.merge(
     calendario_2026[cols_marcador],
-    on=['season', 'week', 'home_team', 'away_team'],
+    on='game_id',
     how='left'
 )
 

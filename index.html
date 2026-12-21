@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>NFL Elo Predictor 2026 — Mockup</title>
+<title>NFL Elo Predictor 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
@@ -179,6 +179,45 @@
   .chartcard-head .teamname{font-size:16px;}
   .chart-wrap{position:relative;height:340px;}
 
+  /* ---------- Playoffs ---------- */
+  .po-status{
+    background:var(--paper-raised);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:8px;padding:12px 16px;margin-bottom:22px;font-size:13.5px;line-height:1.5;box-shadow:var(--shadow);
+  }
+  .po-status strong{font-family:'Space Grotesk',sans-serif;}
+  .po-section{margin-bottom:30px;}
+  .po-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;margin:0 0 4px;}
+  .po-sub{font-size:12.5px;color:var(--ink-soft);margin:0 0 14px;line-height:1.5;}
+  .po-round-label{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-soft);font-weight:600;margin:16px 0 10px;}
+  .bracket-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .bracket-card{background:var(--paper-raised);border:1px solid var(--line);border-radius:8px;padding:16px 18px;box-shadow:var(--shadow);}
+  .bracket-conf{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;margin-bottom:10px;}
+  .seed-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);}
+  .seed-row:last-of-type{border-bottom:none;}
+  .seed-num{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;color:var(--ink-soft);width:22px;}
+  .seed-row .teamname{flex:1;font-size:13.5px;}
+  .seed-prob{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+  .wc-game{margin-top:12px;}
+  .wc-line{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11.5px;margin-bottom:5px;}
+  .wc-line .num{font-weight:700;}
+  .probtable-wrap{overflow-x:auto;}
+  .probtable td.num, .probtable th.num{white-space:nowrap;}
+  .probtable td.heat{border-left:2px solid var(--paper-raised);}
+  .probtable td.muted{color:var(--ink-soft);font-weight:400;}
+  .calc{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end;margin-bottom:14px;}
+  .calc label{display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px;}
+  .calc select{
+    width:100%;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;color:var(--ink);
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:9px 10px;
+  }
+  .calc .segmented{margin-bottom:0;}
+  .final-list{list-style:none;margin:0;padding:0;}
+  .final-list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px;}
+  .final-list li:last-child{border-bottom:none;}
+  .final-list .vs{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);}
+  .final-list .seed-prob{margin-left:auto;}
+
   /* ---------- Responsive ---------- */
   @media (max-width:640px){
     h1{font-size:22px;}
@@ -193,6 +232,17 @@
     .mobile-record{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);}
     td.num, thead th.num{display:none;}
     .mobile-record .val{font-weight:700;color:var(--ink);}
+    /* Con 4 pestañas no caben en una línea: pasan a dos filas */
+    .toptabs{flex-wrap:wrap;}
+    .toptab{white-space:nowrap;margin-right:16px;font-size:13.5px;}
+    /* La tabla de probabilidades de playoffs se mantiene como tabla (con scroll horizontal) */
+    .probtable{display:table;}
+    .probtable thead{display:table-header-group;}
+    .probtable tbody{display:table-row-group;}
+    .probtable tr{display:table-row;padding:0;}
+    .probtable td, .probtable th, .probtable td.num, .probtable th.num{display:table-cell;width:auto;padding:8px 10px;font-size:12px;}
+    .bracket-grid{grid-template-columns:1fr;}
+    .calc{grid-template-columns:1fr;}
   }
 </style>
 </head>
@@ -212,6 +262,7 @@
     <button class="toptab active" data-view="standings" onclick="showView('standings')">Standings Proyectados</button>
     <button class="toptab" data-view="calendar" onclick="showView('calendar')">Calendario Semanal</button>
     <button class="toptab" data-view="ratings" onclick="showView('ratings')">Evolución de Rating</button>
+    <button class="toptab" data-view="playoffs" onclick="showView('playoffs')">Playoffs</button>
   </div>
 
   <!-- ============ VIEW 1: STANDINGS ============ -->
@@ -258,6 +309,85 @@
       <div class="chartcard-head" id="rating-chart-head"></div>
       <div class="chart-wrap">
         <canvas id="rating-chart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VIEW 4: PLAYOFFS ============ -->
+  <div class="view" id="view-playoffs">
+    <div class="po-status" id="po-status">Cargando simulación de playoffs...</div>
+
+    <div class="po-section" id="po-partidos-section" style="display:none">
+      <h2 class="po-title">Partidos de playoffs</h2>
+      <p class="po-sub">Emparejamientos oficiales. Para partidos por jugar se muestra la probabilidad del modelo con el rating Elo actual; para los ya jugados, la que tenía antes del partido.</p>
+      <div id="po-partidos"></div>
+    </div>
+
+    <div class="po-section">
+      <h2 class="po-title">Bracket proyectado</h2>
+      <p class="po-sub">Para cada posición de siembra, el equipo que la ocupa con más frecuencia en las simulaciones (y en qué % de ellas). La semilla #1 descansa en Wild Card.</p>
+      <div class="bracket-grid" id="po-bracket"></div>
+    </div>
+
+    <div class="po-section">
+      <h2 class="po-title">Probabilidad de avanzar por ronda</h2>
+      <p class="po-sub" id="po-tabla-sub">% de simulaciones en que cada equipo alcanza cada ronda.</p>
+      <div class="segmented">
+        <button class="segbtn po-conf active" data-conf="ALL" onclick="setPlayoffConf('ALL')">Liga</button>
+        <button class="segbtn po-conf" data-conf="AFC" onclick="setPlayoffConf('AFC')">AFC</button>
+        <button class="segbtn po-conf" data-conf="NFC" onclick="setPlayoffConf('NFC')">NFC</button>
+      </div>
+      <div class="tablecard probtable-wrap">
+        <table class="probtable">
+          <thead>
+            <tr>
+              <th>Equipo</th>
+              <th class="num">Récord</th>
+              <th class="num">Elo</th>
+              <th class="num">Playoffs</th>
+              <th class="num">Gana div.</th>
+              <th class="num">Semilla #1</th>
+              <th class="num">Divisional</th>
+              <th class="num">Final conf.</th>
+              <th class="num">Super Bowl</th>
+              <th class="num">Campeón</th>
+            </tr>
+          </thead>
+          <tbody id="po-tabla-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="po-section">
+      <h2 class="po-title">Super Bowl más probables</h2>
+      <div class="bracket-card"><ul class="final-list" id="po-finales"></ul></div>
+    </div>
+
+    <div class="po-section">
+      <h2 class="po-title">Calculadora de enfrentamientos</h2>
+      <p class="po-sub">Probabilidad de victoria entre dos equipos cualesquiera con el rating Elo actual. El Super Bowl se juega en sede neutral.</p>
+      <div class="bracket-card">
+        <div class="calc">
+          <div><label for="calc-a">Equipo A</label><select id="calc-a" onchange="renderCalculadora()"></select></div>
+          <div class="segmented" id="calc-sede">
+            <button class="segbtn calc-sede" data-sede="a" onclick="setSede('a')">Local A</button>
+            <button class="segbtn calc-sede active" data-sede="neutral" onclick="setSede('neutral')">Neutral</button>
+            <button class="segbtn calc-sede" data-sede="b" onclick="setSede('b')">Local B</button>
+          </div>
+          <div><label for="calc-b">Equipo B</label><select id="calc-b" onchange="renderCalculadora()"></select></div>
+        </div>
+        <div id="calc-resultado"></div>
+      </div>
+    </div>
+
+    <div class="po-section">
+      <h2 class="po-title">¿Qué tan bien predice el modelo los playoffs?</h2>
+      <p class="po-sub" id="po-validacion-sub">Precisión histórica: % de partidos en que ganó el favorito del modelo. Brier score: error cuadrático medio de la probabilidad (0 = perfecto, 0.25 = lanzar una moneda).</p>
+      <div class="tablecard">
+        <table class="probtable">
+          <thead><tr><th>Partidos</th><th class="num">Juegos</th><th class="num">Precisión</th><th class="num">Brier</th></tr></thead>
+          <tbody id="po-validacion-body"></tbody>
+        </table>
       </div>
     </div>
   </div>
@@ -386,7 +516,7 @@ function selectWeek(w){
   renderWeekList();
   renderMatchups();
 }
-function matchupCardJugado(g){
+function matchupCardJugado(g, etiqueta){
   const awayGano = g.awayScore > g.homeScore;
   const homeGano = g.homeScore > g.awayScore;
   const empate = g.homeScore === g.awayScore;
@@ -401,28 +531,28 @@ function matchupCardJugado(g){
   }
 
   return `<div class="mcard final">
-    <div class="mcard-top"><span>Semana ${String(currentWeek).padStart(2,'0')}</span><span>Final</span></div>
+    <div class="mcard-top"><span>${etiqueta || `Semana ${String(currentWeek).padStart(2,'0')}`}</span><span>Final</span></div>
     <div class="mrow">
       <div class="mteam"><span class="loc">@</span>${badge(g.away)}<span class="teamname">${g.away.name}</span></div>
       <span class="final-score ${awayGano?'winner':'loser'}">${g.awayScore}</span>
     </div>
     <div class="mrow">
-      <div class="mteam"><span class="loc">vs</span>${badge(g.home)}<span class="teamname">${g.home.name}</span></div>
+      <div class="mteam"><span class="loc">${g.neutral ? 'N' : 'vs'}</span>${badge(g.home)}<span class="teamname">${g.home.name}</span></div>
       <span class="final-score ${homeGano?'winner':'loser'}">${g.homeScore}</span>
     </div>
     ${resultTag}
   </div>`;
 }
 
-function matchupCardFuturo(g){
+function matchupCardFuturo(g, etiqueta){
   return `<div class="mcard">
-    <div class="mcard-top"><span>Semana ${String(currentWeek).padStart(2,'0')}</span><span>Elo Confidence</span></div>
+    <div class="mcard-top"><span>${etiqueta || `Semana ${String(currentWeek).padStart(2,'0')}`}</span><span>Elo Confidence</span></div>
     <div class="mrow">
       <div class="mteam"><span class="loc">@</span>${badge(g.away)}<span class="teamname">${g.away.name}</span></div>
       <span class="mpct" style="color:${g.awayPct>g.homePct?g.away.color:'var(--ink-soft)'}">${g.awayPct}%</span>
     </div>
     <div class="mrow">
-      <div class="mteam"><span class="loc">vs</span>${badge(g.home)}<span class="teamname">${g.home.name}</span></div>
+      <div class="mteam"><span class="loc">${g.neutral ? 'N' : 'vs'}</span>${badge(g.home)}<span class="teamname">${g.home.name}</span></div>
       <span class="mpct" style="color:${g.homePct>=g.awayPct?g.home.color:'var(--ink-soft)'}">${g.homePct}%</span>
     </div>
     <div class="elo-bar-wrap">
@@ -533,12 +663,184 @@ function renderRatingChart(abbr){
   });
 }
 
+// ---------------- PLAYOFFS ----------------
+let PLAYOFFS = null;        // se llena con playoffs.json
+let playoffConf = 'ALL';
+let calcSede = 'neutral';
+
+function probElo(eloLocal, eloVisita, neutral){
+  const hfa = neutral ? 0 : (PLAYOFFS ? PLAYOFFS.hfa : 65);
+  return 1 / (1 + Math.pow(10, -((eloLocal + hfa) - eloVisita) / 400));
+}
+function datosPO(abbr){ return PLAYOFFS.equipos.find(e => e.abbr === abbr); }
+function fmtPct(v){
+  if(v >= 99.95) return '100%';
+  if(v <= 0) return '—';
+  if(v < 0.1) return '<0.1%';
+  return `${v.toFixed(1)}%`;
+}
+// Celda con sombreado de un solo tono (más intenso = más probable); el número siempre se muestra
+function heatCell(v){
+  const alpha = Math.round(Math.min(v, 100) * 0.4);
+  const bg = v > 0 ? `background:color-mix(in srgb, var(--accent) ${alpha}%, transparent);` : '';
+  return `<td class="num heat ${v <= 0 ? 'muted' : ''}" style="${bg}">${fmtPct(v)}</td>`;
+}
+function barraEnfrentamiento(away, home, awayPct, homePct){
+  return `<div class="elo-bar-wrap">
+      <div class="elo-pointer" style="left:${awayPct}%"></div>
+      <div class="elo-bar">
+        <div class="elo-seg" style="width:${awayPct}%;background:${away.color}"></div>
+        <div class="elo-seg" style="width:${homePct}%;background:${home.color}"></div>
+      </div>
+      <div class="elo-caption"><span>${away.abbr}</span><span>${home.abbr}</span></div>
+    </div>`;
+}
+
+function renderPlayoffEstado(){
+  const el = document.getElementById('po-status');
+  const n = PLAYOFFS.iteraciones.toLocaleString('es-CO');
+  if(PLAYOFFS.fase === 'temporada_regular'){
+    el.innerHTML = `<strong>Temporada regular en curso.</strong> Faltan ${PLAYOFFS.partidos_reg_pendientes} partidos (próxima semana: ${PLAYOFFS.proxima_semana}).
+      Las probabilidades usan los resultados reales ya jugados y ${n} simulaciones del resto de la temporada y de los playoffs completos.`;
+  } else if(PLAYOFFS.fase === 'playoffs'){
+    el.innerHTML = `<strong>Playoffs en curso.</strong> Los partidos ya jugados cuentan con su resultado real; el resto del bracket se simula ${n} veces.`;
+  } else {
+    const campeon = PLAYOFFS.equipos.find(e => e.campeon >= 99.95);
+    const t = campeon ? teamByAbbr(campeon.abbr) : null;
+    el.innerHTML = `<strong>Temporada finalizada.</strong> ${t ? `Campeón del Super Bowl: ${t.name}.` : ''}`;
+  }
+}
+
+function renderPartidosPlayoffs(){
+  const section = document.getElementById('po-partidos-section');
+  const partidos = PLAYOFFS.partidos || [];
+  section.style.display = partidos.length ? '' : 'none';
+  if(!partidos.length) return;
+  let html = '';
+  ['WC','DIV','CON','SB'].forEach(ronda => {
+    const juegos = partidos.filter(p => p.ronda === ronda);
+    if(!juegos.length) return;
+    html += `<div class="po-round-label">${juegos[0].nombreRonda}</div><div class="cardgrid">`;
+    html += juegos.map(p => {
+      const g = {...p, home: teamByAbbr(p.home), away: teamByAbbr(p.away)};
+      const etiqueta = `${p.nombreRonda}${p.fecha ? ' · ' + p.fecha : ''}`;
+      return p.jugado ? matchupCardJugado(g, etiqueta) : matchupCardFuturo(g, etiqueta);
+    }).join('');
+    html += '</div>';
+  });
+  document.getElementById('po-partidos').innerHTML = html;
+}
+
+function renderBracket(){
+  let html = '';
+  ['AFC','NFC'].forEach(conf => {
+    const seeds = PLAYOFFS.bracket_proyectado[conf];
+    const porSeed = s => seeds.find(x => x.seed === s);
+    html += `<div class="bracket-card"><div class="bracket-conf">${conf}</div>`;
+    html += seeds.map(x => {
+      const t = teamByAbbr(x.abbr);
+      return `<div class="seed-row"><span class="seed-num">#${x.seed}</span>${badge(t)}<span class="teamname">${t.name}</span>
+        <span class="seed-prob">${fmtPct(x.prob)}</span></div>`;
+    }).join('');
+    html += `<div class="po-round-label">Wild Card proyectado</div>`;
+    [[2,7],[3,6],[4,5]].forEach(([a,b]) => {
+      const home = teamByAbbr(porSeed(a).abbr), away = teamByAbbr(porSeed(b).abbr);
+      const homePct = Math.round(probElo(datosPO(home.abbr).elo, datosPO(away.abbr).elo, false) * 100);
+      const awayPct = 100 - homePct;
+      html += `<div class="wc-game">
+        <div class="wc-line"><span>#${b} ${away.abbr} @ #${a} ${home.abbr}</span><span><span class="num">${awayPct}%</span> · <span class="num">${homePct}%</span></span></div>
+        ${barraEnfrentamiento(away, home, awayPct, homePct)}
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  document.getElementById('po-bracket').innerHTML = html;
+}
+
+function setPlayoffConf(c){
+  playoffConf = c;
+  document.querySelectorAll('.po-conf').forEach(b => b.classList.toggle('active', b.dataset.conf === c));
+  renderTablaRondas();
+}
+function renderTablaRondas(){
+  const filas = PLAYOFFS.equipos
+    .filter(e => playoffConf === 'ALL' || e.conf === playoffConf)
+    .sort((a,b) => b.campeon - a.campeon || b.playoffs - a.playoffs || b.elo - a.elo);
+  document.getElementById('po-tabla-body').innerHTML = filas.map(e => {
+    const t = teamByAbbr(e.abbr);
+    const record = `${e.v}-${e.d}${e.e ? '-' + e.e : ''}`;
+    return `<tr>
+      <td><div class="teamcell">${badge(t)}<span class="teamname">${t.name}</span></div></td>
+      <td class="num">${record}</td>
+      <td class="num">${Math.round(e.elo)}</td>
+      ${heatCell(e.playoffs)}${heatCell(e.division)}${heatCell(e.bye)}
+      ${heatCell(e.ronda_div)}${heatCell(e.final_conf)}${heatCell(e.super_bowl)}${heatCell(e.campeon)}
+    </tr>`;
+  }).join('');
+}
+
+function renderFinales(){
+  document.getElementById('po-finales').innerHTML = (PLAYOFFS.finales_probables || []).map(f => {
+    const afc = teamByAbbr(f.afc), nfc = teamByAbbr(f.nfc);
+    return `<li>${badge(afc)}<span class="teamname">${afc.abbr}</span><span class="vs">vs</span>${badge(nfc)}<span class="teamname">${nfc.abbr}</span>
+      <span class="seed-prob">${fmtPct(f.prob)}</span></li>`;
+  }).join('');
+}
+
+function setSede(s){
+  calcSede = s;
+  document.querySelectorAll('.calc-sede').forEach(b => b.classList.toggle('active', b.dataset.sede === s));
+  renderCalculadora();
+}
+function initCalculadora(){
+  const opciones = [...TEAMS].sort((a,b) => a.name.localeCompare(b.name))
+    .map(t => `<option value="${t.abbr}">${t.name}</option>`).join('');
+  const selA = document.getElementById('calc-a'), selB = document.getElementById('calc-b');
+  selA.innerHTML = opciones; selB.innerHTML = opciones;
+  const top = [...PLAYOFFS.equipos].sort((a,b) => b.campeon - a.campeon);
+  selA.value = top.find(e => e.conf === 'AFC').abbr;
+  selB.value = top.find(e => e.conf === 'NFC').abbr;
+}
+function renderCalculadora(){
+  const a = teamByAbbr(document.getElementById('calc-a').value);
+  const b = teamByAbbr(document.getElementById('calc-b').value);
+  // "home" = equipo B salvo que A sea local
+  const home = calcSede === 'a' ? a : b;
+  const away = calcSede === 'a' ? b : a;
+  const neutral = calcSede === 'neutral';
+  const homePct = Math.round(probElo(datosPO(home.abbr).elo, datosPO(away.abbr).elo, neutral) * 100);
+  const g = {home, away, homePct, awayPct: 100 - homePct, neutral};
+  document.getElementById('calc-resultado').innerHTML = a.abbr === b.abbr
+    ? '<p class="po-sub">Elige dos equipos distintos.</p>'
+    : matchupCardFuturo(g, neutral ? 'Sede neutral' : `Local: ${home.abbr}`);
+}
+
+function renderValidacion(){
+  document.getElementById('po-validacion-sub').textContent =
+    `Temporadas ${PLAYOFFS.validacion_periodo}. Precisión: % de partidos en que ganó el favorito del modelo. Brier score: error cuadrático medio de la probabilidad (0 = perfecto, 0.25 = lanzar una moneda).`;
+  document.getElementById('po-validacion-body').innerHTML = Object.entries(PLAYOFFS.validacion).map(([nombre, v]) =>
+    `<tr><td class="teamname">${nombre}</td><td class="num">${v.partidos}</td><td class="num">${v.precision.toFixed(1)}%</td><td class="num">${v.brier.toFixed(3)}</td></tr>`
+  ).join('');
+}
+
+function renderPlayoffs(){
+  if(!PLAYOFFS) return;
+  renderPlayoffEstado();
+  renderPartidosPlayoffs();
+  renderBracket();
+  renderTablaRondas();
+  renderFinales();
+  renderCalculadora();
+  renderValidacion();
+}
+
 // ---------------- VIEW SWITCH / THEME ----------------
 function showView(v){
   document.querySelectorAll('.toptab').forEach(b=>b.classList.toggle('active', b.dataset.view===v));
   document.getElementById('view-standings').classList.toggle('active', v==='standings');
   document.getElementById('view-calendar').classList.toggle('active', v==='calendar');
   document.getElementById('view-ratings').classList.toggle('active', v==='ratings');
+  document.getElementById('view-playoffs').classList.toggle('active', v==='playoffs');
 }
 function toggleTheme(){
   const html = document.body;
@@ -584,7 +886,18 @@ async function cargarDatosReales() {
     console.error("No se pudo cargar team_ratings.json:", error);
   }
 
-  // 5. Cargar la fecha de última actualización (Mejora 2 - Fase H)
+  // 5. Cargar la simulación de playoffs
+  try {
+    const respuestaPlayoffs = await fetch('playoffs.json');
+    PLAYOFFS = await respuestaPlayoffs.json();
+    initCalculadora();
+    renderPlayoffs();
+  } catch (error) {
+    document.getElementById('po-status').textContent = 'No se pudo cargar playoffs.json';
+    console.error("No se pudo cargar playoffs.json:", error);
+  }
+
+  // 6. Cargar la fecha de última actualización (Mejora 2 - Fase H)
   try {
     const respuestaMeta = await fetch('meta.json');
     const meta = await respuestaMeta.json();
