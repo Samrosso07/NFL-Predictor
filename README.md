@@ -3,7 +3,7 @@
 > Modelo de predicción de la temporada NFL 2026 y sus playoffs (enero-febrero
 > 2027) usando un sistema de rating Elo entrenado con 21 años de datos
 > históricos, con simulación Monte Carlo del bracket completo y actualización
-> automática semanal.
+> automática diaria (cada 2 horas los domingos).
  
 🔗 **[Ver demo en vivo](tu-link-aquí)**
  
@@ -13,7 +13,7 @@ Este proyecto predice los resultados de la temporada NFL 2026 partido por
 partido, proyecta la tabla de posiciones final, estima la probabilidad de
 cada equipo de llegar a playoffs, de avanzar en cada ronda y de ganar el
 Super Bowl, y predice cada partido de playoffs en cuanto se conoce el
-emparejamiento — todo actualizado automáticamente cada semana conforme se
+emparejamiento — todo actualizado automáticamente cada día conforme se
 juegan los partidos reales.
  
 ## Metodología
@@ -141,7 +141,9 @@ lanzar una moneda):
  
 El pipeline completo — refrescar datos, recalcular el modelo Elo, generar
 predicciones y exportar los archivos de la interfaz — corre automáticamente
-cada semana vía GitHub Actions, sin intervención manual. El sitio en GitHub
+vía GitHub Actions, sin intervención manual: de lunes a sábado una vez al día
+(8:00 AM hora Colombia) y los domingos cada 2 horas, de 12:00 AM a 10:00 PM.
+También se puede lanzar a mano desde la pestaña "Actions". El sitio en GitHub
 Pages se redespliega solo cada vez que el pipeline actualiza los datos.
  
 ## Stack técnico
@@ -154,7 +156,7 @@ Pages se redespliega solo cada vez que el pipeline actualiza los datos.
   [nflverse-data](https://github.com/nflverse/nflverse-data) (`stats_player`),
   leídos directo desde GitHub
 - **HTML / CSS / JavaScript + Chart.js** para la interfaz
-- **GitHub Actions** para la automatización semanal
+- **GitHub Actions** para la actualización automática
 - **GitHub Pages** para el despliegue
 ## Limitaciones y trabajo futuro
  

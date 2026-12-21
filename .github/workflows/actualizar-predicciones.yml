@@ -1,14 +1,25 @@
 name: Actualizar predicciones NFL
 
 on:
-  # Disparador por horario (cron). GitHub Actions usa UTC.
-  # 0 13 * * 2  ->  martes a la 1:00 PM UTC = 8:00 AM hora Colombia (UTC-5)
+  # Disparador por horario (cron). GitHub Actions usa UTC; Colombia = UTC-5.
+  # GitHub puede retrasar unos minutos las corridas programadas.
   schedule:
-    - cron: "0 13 * * 2"
+    # Lunes a sábado, una vez al día: 13:00 UTC = 8:00 AM Colombia
+    - cron: "0 13 * * 1-6"
+    # Domingo (hora Colombia) cada 2 horas: de 12:00 AM a 10:00 PM.
+    # Domingo 05:00-23:00 UTC = domingo 12:00 AM - 6:00 PM Colombia
+    - cron: "0 5-23/2 * * 0"
+    # Lunes 01:00 y 03:00 UTC = domingo 8:00 PM y 10:00 PM Colombia
+    - cron: "0 1,3 * * 1"
 
-  # Disparador manual desde la pestaña "Actions" en GitHub, para probar
-  # sin esperar al martes.
+  # Disparador manual desde la pestaña "Actions" en GitHub.
   workflow_dispatch:
+
+# Con corridas tan seguidas, nunca dos a la vez: la siguiente espera a que
+# termine la anterior (así no chocan al hacer push).
+concurrency:
+  group: actualizar-predicciones
+  cancel-in-progress: false
 
 # Permiso de escritura necesario para que el workflow pueda hacer commit
 # de los JSON/CSV actualizados. GITHUB_TOKEN lo provee GitHub automáticamente.
@@ -63,4 +74,6 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/*.csv standings.json matchups.json meta.json team_ratings.json playoffs.json
           git diff --staged --quiet || git commit -m "Actualizacion automatica de predicciones NFL"
+          # Por si main cambió mientras corría el pipeline (p. ej. un merge)
+          git pull --rebase origin main
           git push
