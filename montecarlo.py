@@ -5,8 +5,10 @@ Simula 10,000 veces lo que falta de la temporada 2026 y los playoffs
 completos (Wild Card -> Divisional -> Campeonato de Conferencia -> Super Bowl).
 
 - Partidos ya jugados: se usa el resultado REAL (no se simulan).
-- Partidos por jugar: se deciden al azar según la probabilidad Elo, y el
-  rating se actualiza dentro de cada simulación (como hacía FiveThirtyEight).
+- Partidos por jugar: se deciden al azar según la probabilidad Elo (Elo del
+  equipo + ajuste por su QB titular esperado, ver 04_predicciones_2026.py),
+  y el Elo del equipo se actualiza dentro de cada simulación (como hacía
+  FiveThirtyEight). El ajuste por QB se mantiene fijo dentro de la simulación.
 - Siembra 1-7 por conferencia con las reglas de desempate de la NFL
   (ver desempates.py).
 - Playoffs: el sembrado 1 descansa; Wild Card 2v7, 3v6, 4v5; en la ronda
@@ -92,22 +94,22 @@ def resultado_local(result):
 
 def cargar_datos():
     df_cal = pd.read_csv("data/nfl_calendario_2026_clean.csv")
-    df_elo = pd.read_csv("data/nfl_elo_actual_2026.csv")
+    df_elo = pd.read_csv("data/nfl_elo_actual_2026.csv").set_index("Equipo")
     df_pred = pd.read_csv("data/nfl_predicciones_2026.csv")
     df_hist = pd.read_csv("data/nfl_historico_con_elo.csv")
-    elo_actual = dict(zip(df_elo["Equipo"], df_elo["Elo"]))
-    return df_cal, elo_actual, df_pred, df_hist
+    return df_cal, df_elo, df_pred, df_hist
 
 
 # 3. Temporada regular: resultados reales + simulación vectorizada
-def simular_temporada_regular(df_reg, elo_actual, rng):
-    """Devuelve (resultados S x G, ratings S x T al final de la temporada).
+def simular_temporada_regular(df_reg, elo_base, ajustes_partido, rng):
+    """Devuelve (resultados S x G, Elo base S x T al final de la temporada).
 
     resultados[s, g] es el resultado del local del juego g en la simulación s.
+    ajustes_partido: {game_id: (ajuste QB local, ajuste QB visita)}
     """
     n_juegos = len(df_reg)
     resultados = np.zeros((ITERACIONES, n_juegos))
-    ratings = np.tile([elo_actual[eq] for eq in equipos], (ITERACIONES, 1)).astype(float)
+    ratings = np.tile([elo_base[eq] for eq in equipos], (ITERACIONES, 1)).astype(float)
 
     for g, row in enumerate(df_reg.itertuples(index=False)):
         if pd.notna(row.result):
@@ -115,7 +117,8 @@ def simular_temporada_regular(df_reg, elo_actual, rng):
             continue  # ya jugado: el rating actual ya incluye este partido
 
         h, a = indice[row.home_team], indice[row.away_team]
-        prob_local = calcular_prob(ratings[:, h], ratings[:, a], row.location == "Neutral")
+        ajuste_h, ajuste_a = ajustes_partido[row.game_id]
+        prob_local = calcular_prob(ratings[:, h] + ajuste_h, ratings[:, a] + ajuste_a, row.location == "Neutral")
         gana_local = (rng.random(ITERACIONES) < prob_local).astype(float)
         resultados[:, g] = gana_local
         ratings[:, h] += K_FACTOR * (gana_local - prob_local)
@@ -125,7 +128,7 @@ def simular_temporada_regular(df_reg, elo_actual, rng):
 
 
 # 4. Playoffs
-def partidos_reales_playoffs(df_cal):
+def partidos_reales_playoffs(df_cal, ajustes_partido):
     """{ronda: {frozenset({local, visita}): datos}} con los partidos publicados."""
     reales = {ronda: {} for ronda in RONDAS}
     for row in df_cal[df_cal["game_type"].isin(RONDAS)].itertuples(index=False):
@@ -134,6 +137,8 @@ def partidos_reales_playoffs(df_cal):
             "away": row.away_team,
             "neutral": row.location == "Neutral" or row.game_type == "SB",
             "result": row.result,
+            # QB titular esperado en ese partido concreto
+            "ajustes": ajustes_partido.get(row.game_id),
         }
     return reales
 
@@ -156,17 +161,23 @@ def reconciliar_semillas(semillas, conf, reales):
     return [candidatos_1[0]] + locales + [rival[eq] for eq in reversed(locales)]
 
 
-def jugar(local, visita, neutral, ronda, ratings, reales, rnd):
-    """Juega (o lee el resultado real de) un partido de playoffs. Devuelve el ganador."""
+def jugar(local, visita, neutral, ronda, ratings, ajuste_qb, reales, rnd):
+    """Juega (o lee el resultado real de) un partido de playoffs. Devuelve el ganador.
+
+    ratings: Elo base de cada equipo en esta simulación; ajuste_qb: ajuste por
+    el QB titular actual de cada equipo.
+    """
+    ajuste_local, ajuste_visita = ajuste_qb[local], ajuste_qb[visita]
     real = reales[ronda].get(frozenset((local, visita)))
     if real is not None:
         local, visita, neutral = real["home"], real["away"], real["neutral"]
+        ajuste_local, ajuste_visita = real["ajustes"] or (ajuste_qb[local], ajuste_qb[visita])
 
     if real is not None and pd.notna(real["result"]):
         # Ya jugado: el rating actual (03_modelo_elo.py) ya incluye este partido
         return local if resultado_local(real["result"]) >= 0.5 else visita
 
-    prob_local = calcular_prob(ratings[local], ratings[visita], neutral)
+    prob_local = calcular_prob(ratings[local] + ajuste_local, ratings[visita] + ajuste_visita, neutral)
     res = 1.0 if rnd.random() < prob_local else 0.0
     ratings[local] += K_FACTOR * (res - prob_local)
     ratings[visita] -= K_FACTOR * (res - prob_local)
@@ -186,7 +197,7 @@ def emparejamientos(ronda, conf, pares_bracket, vivos, reales):
     return pares_bracket
 
 
-def simular_playoffs(semillas_por_conf, ratings, reales, rnd):
+def simular_playoffs(semillas_por_conf, ratings, ajuste_qb, reales, rnd):
     """Devuelve {equipo: ronda más lejana alcanzada} y el campeón."""
     alcanzo = {}
     campeones_conf = {}
@@ -202,7 +213,7 @@ def simular_playoffs(semillas_por_conf, ratings, reales, rnd):
         # Wild Card: 2v7, 3v6, 4v5
         pares = [(semillas[1], semillas[6]), (semillas[2], semillas[5]), (semillas[3], semillas[4])]
         pares = emparejamientos("WC", conf, pares, set(semillas), reales)
-        ganadores = [jugar(l, v, False, "WC", ratings, reales, rnd) for l, v in pares]
+        ganadores = [jugar(l, v, False, "WC", ratings, ajuste_qb, reales, rnd) for l, v in pares]
         for eq in ganadores:
             alcanzo[eq] = "DIV"
 
@@ -210,21 +221,21 @@ def simular_playoffs(semillas_por_conf, ratings, reales, rnd):
         vivos = por_semilla([semillas[0]] + ganadores)
         pares = [(vivos[0], vivos[3]), (vivos[1], vivos[2])]
         pares = emparejamientos("DIV", conf, pares, set(vivos), reales)
-        ganadores = [jugar(l, v, False, "DIV", ratings, reales, rnd) for l, v in pares]
+        ganadores = [jugar(l, v, False, "DIV", ratings, ajuste_qb, reales, rnd) for l, v in pares]
         for eq in ganadores:
             alcanzo[eq] = "CON"
 
         # Campeonato de Conferencia
         vivos = por_semilla(ganadores)
         pares = emparejamientos("CON", conf, [(vivos[0], vivos[1])], set(vivos), reales)
-        campeon = jugar(pares[0][0], pares[0][1], False, "CON", ratings, reales, rnd)
+        campeon = jugar(pares[0][0], pares[0][1], False, "CON", ratings, ajuste_qb, reales, rnd)
         alcanzo[campeon] = "SB"
         campeones_conf[conf] = campeon
 
     # Super Bowl (sede neutral)
     afc, nfc = campeones_conf["AFC"], campeones_conf["NFC"]
     pares = emparejamientos("SB", None, [(afc, nfc)], {afc, nfc}, reales)
-    campeon = jugar(pares[0][0], pares[0][1], True, "SB", ratings, reales, rnd)
+    campeon = jugar(pares[0][0], pares[0][1], True, "SB", ratings, ajuste_qb, reales, rnd)
     return alcanzo, campeon, (afc, nfc)
 
 
@@ -266,7 +277,7 @@ def bracket_proyectado(conteo_semillas):
 def partidos_playoffs_json(df_cal, df_pred):
     """Partidos de playoffs publicados con la predicción del modelo."""
     post = df_cal[df_cal["game_type"].isin(RONDAS)].merge(
-        df_pred[["game_id", "prob_local"]], on="game_id", how="left"
+        df_pred[["game_id", "prob_local", "qb_local", "qb_visita"]], on="game_id", how="left"
     )
     partidos = []
     for row in post.itertuples(index=False):
@@ -281,6 +292,8 @@ def partidos_playoffs_json(df_cal, df_pred):
             "fecha": row.gameday,
             "home": row.home_team,
             "away": row.away_team,
+            "homeQB": row.qb_local if pd.notna(row.qb_local) else None,
+            "awayQB": row.qb_visita if pd.notna(row.qb_visita) else None,
             "neutral": bool(row.location == "Neutral" or row.game_type == "SB"),
             "homePct": round(row.prob_local * 100),
             "awayPct": round((1 - row.prob_local) * 100),
@@ -294,17 +307,22 @@ def partidos_playoffs_json(df_cal, df_pred):
 
 def main():
     print("Cargando datos base...")
-    df_cal, elo_actual, df_pred, df_hist = cargar_datos()
+    df_cal, df_elo, df_pred, df_hist = cargar_datos()
+    elo_base = df_elo["Elo_Base"].to_dict()
+    ajuste_qb = df_elo["Ajuste_QB"].to_dict()
+    ajustes_partido = {
+        g: (h, a) for g, h, a in zip(df_pred["game_id"], df_pred["ajuste_qb_local"], df_pred["ajuste_qb_visita"])
+    }
     df_reg = df_cal[df_cal["game_type"] == "REG"].reset_index(drop=True)
     juegos_reg = list(zip(df_reg["home_team"], df_reg["away_team"]))
-    reales = partidos_reales_playoffs(df_cal)
+    reales = partidos_reales_playoffs(df_cal, ajustes_partido)
 
     rng = np.random.default_rng(SEMILLA_ALEATORIA)
     rnd = random.Random(SEMILLA_ALEATORIA)
 
     pendientes = int(df_reg["result"].isna().sum())
     print(f"Iniciando {ITERACIONES} simulaciones ({pendientes} partidos de temporada regular por jugar)...")
-    resultados, ratings_finales = simular_temporada_regular(df_reg, elo_actual, rng)
+    resultados, ratings_finales = simular_temporada_regular(df_reg, elo_base, ajustes_partido, rng)
 
     # Victorias por simulación (empate = media victoria) para la tabla
     local = np.zeros((len(df_reg), len(equipos)))
@@ -336,7 +354,7 @@ def main():
                     division[eq] += 1
 
         ratings = dict(zip(equipos, ratings_finales[s].tolist()))
-        alcanzo, campeon, final = simular_playoffs(semillas_por_conf, ratings, reales, rnd)
+        alcanzo, campeon, final = simular_playoffs(semillas_por_conf, ratings, ajuste_qb, reales, rnd)
         for eq, ronda in alcanzo.items():
             for r in ["DIV", "CON", "SB"]:
                 if orden_rondas[ronda] >= orden_rondas[r]:
@@ -379,7 +397,10 @@ def main():
             "abbr": eq,
             "conf": nfl_estructura[eq]["conf"],
             "div": nfl_estructura[eq]["div"],
-            "elo": round(float(elo_actual[eq]), 1),
+            "elo": round(float(df_elo.loc[eq, "Elo"]), 1),  # Elo del equipo + ajuste QB
+            "elo_base": round(float(elo_base[eq]), 1),
+            "qb": df_elo.loc[eq, "QB"],
+            "ajuste_qb": round(float(ajuste_qb[eq]), 1),
             "v": v, "d": d, "e": e,
             "playoffs": pct(playoffs[eq]),
             "division": pct(division[eq]),

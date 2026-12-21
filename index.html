@@ -205,6 +205,7 @@
   .probtable td.num, .probtable th.num{white-space:nowrap;}
   .probtable td.heat{border-left:2px solid var(--paper-raised);}
   .probtable td.muted{color:var(--ink-soft);font-weight:400;}
+  .probtable td.qbcell{white-space:nowrap;font-size:12.5px;}
   .calc{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end;margin-bottom:14px;}
   .calc label{display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px;}
   .calc select{
@@ -331,7 +332,7 @@
 
     <div class="po-section">
       <h2 class="po-title">Probabilidad de avanzar por ronda</h2>
-      <p class="po-sub" id="po-tabla-sub">% de simulaciones en que cada equipo alcanza cada ronda.</p>
+      <p class="po-sub" id="po-tabla-sub">% de simulaciones en que cada equipo alcanza cada ronda. Elo = rating del equipo + ajuste por su QB titular (puntos frente a un titular promedio de la liga).</p>
       <div class="segmented">
         <button class="segbtn po-conf active" data-conf="ALL" onclick="setPlayoffConf('ALL')">Liga</button>
         <button class="segbtn po-conf" data-conf="AFC" onclick="setPlayoffConf('AFC')">AFC</button>
@@ -343,7 +344,8 @@
             <tr>
               <th>Equipo</th>
               <th class="num">Récord</th>
-              <th class="num">Elo</th>
+              <th>QB titular</th>
+              <th class="num" title="Elo del equipo + ajuste por su QB titular">Elo</th>
               <th class="num">Playoffs</th>
               <th class="num">Gana div.</th>
               <th class="num">Semilla #1</th>
@@ -365,7 +367,7 @@
 
     <div class="po-section">
       <h2 class="po-title">Calculadora de enfrentamientos</h2>
-      <p class="po-sub">Probabilidad de victoria entre dos equipos cualesquiera con el rating Elo actual. El Super Bowl se juega en sede neutral.</p>
+      <p class="po-sub">Probabilidad de victoria entre dos equipos cualesquiera con el rating Elo actual, incluido el ajuste por su QB titular. El Super Bowl se juega en sede neutral.</p>
       <div class="bracket-card">
         <div class="calc">
           <div><label for="calc-a">Equipo A</label><select id="calc-a" onchange="renderCalculadora()"></select></div>
@@ -641,7 +643,11 @@ function renderRatingChart(abbr){
             title: (items) => historial[items[0].dataIndex]
               ? `Temporada ${historial[items[0].dataIndex].season} · Semana ${historial[items[0].dataIndex].week}`
               : '',
-            label: (item) => `Elo: ${item.formattedValue}`
+            label: (item) => `Elo: ${item.formattedValue}`,
+            afterLabel: (item) => {
+              const h = historial[item.dataIndex];
+              return h && h.qb ? `QB: ${h.qb} (${fmtAjuste(h.ajuste)})` : '';
+            }
           }
         }
       },
@@ -673,6 +679,7 @@ function probElo(eloLocal, eloVisita, neutral){
   return 1 / (1 + Math.pow(10, -((eloLocal + hfa) - eloVisita) / 400));
 }
 function datosPO(abbr){ return PLAYOFFS.equipos.find(e => e.abbr === abbr); }
+function fmtAjuste(a){ return a == null ? '' : `${a >= 0 ? '+' : '−'}${Math.abs(Math.round(a))}`; }
 function fmtPct(v){
   if(v >= 99.95) return '100%';
   if(v <= 0) return '—';
@@ -772,6 +779,7 @@ function renderTablaRondas(){
     return `<tr>
       <td><div class="teamcell">${badge(t)}<span class="teamname">${t.name}</span></div></td>
       <td class="num">${record}</td>
+      <td class="qbcell">${e.qb || '—'} <span class="tag">${fmtAjuste(e.ajuste_qb)}</span></td>
       <td class="num">${Math.round(e.elo)}</td>
       ${heatCell(e.playoffs)}${heatCell(e.division)}${heatCell(e.bye)}
       ${heatCell(e.ronda_div)}${heatCell(e.final_conf)}${heatCell(e.super_bowl)}${heatCell(e.campeon)}
