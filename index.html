@@ -5,7 +5,8 @@
 <title>NFL Elo Predictor 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<!-- Chart.js v4.4.4 (MIT) incluido en el repo para no depender de un CDN externo -->
+<script src="vendor/chart.umd.js"></script>
 <style>
   :root{
     --paper:#F6F6F4;
@@ -511,6 +512,15 @@ function renderWeekList(){
   const list = document.getElementById('weeklist');
   list.innerHTML = WEEKS.map(w=>`<div class="weekitem ${w===currentWeek?'sel':''}" onclick="selectWeek(${w})">Semana ${String(w).padStart(2,'0')}</div>`).join('');
 }
+// Semana actual = la primera semana con algún partido pendiente.
+// Si ya se jugó toda la temporada regular, la última semana.
+function semanaActual(){
+  for(const w of WEEKS){
+    const juegos = MATCHUPS_BY_WEEK[w] || [];
+    if(juegos.some(g => !g.jugado)) return w;
+  }
+  return WEEKS[WEEKS.length - 1];
+}
 function selectWeek(w){
   currentWeek = w;
   document.getElementById('week-label').textContent = `SEMANA ${String(w).padStart(2,'0')}`;
@@ -608,6 +618,12 @@ function renderRatingChart(abbr){
 
   const labels = historial.map(h => `${h.season} · S${h.week}`);
   const valores = historial.map(h => h.elo);
+
+  if(typeof Chart === 'undefined'){
+    document.querySelector('#view-ratings .chart-wrap').innerHTML =
+      '<p style="padding:20px;color:var(--ink-soft)">No se pudo cargar la librería de gráficas (vendor/chart.umd.js). Recarga la página.</p>';
+    return;
+  }
 
   const ctx = document.getElementById('rating-chart').getContext('2d');
   const colorLinea = team ? team.color : '#999';
@@ -877,8 +893,7 @@ async function cargarDatosReales() {
 
     // 3. Dibujar todo en pantalla con los datos reales
     renderStandings();
-    renderWeekList();
-    renderMatchups();
+    selectWeek(semanaActual());
 
   } catch (error) {
     console.error("Error cargando los JSONs. Asegúrate de correr el servidor local:", error);
