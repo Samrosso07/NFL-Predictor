@@ -5941,7 +5941,8 @@
     {"season": 2026, "week": 11, "elo": 1604.9, "qb": "Patrick Mahomes", "ajuste": 68},
     {"season": 2026, "week": 12, "elo": 1608.7, "qb": "Patrick Mahomes", "ajuste": 79},
     {"season": 2026, "week": 13, "elo": 1610.9, "qb": "Patrick Mahomes", "ajuste": 70},
-    {"season": 2026, "week": 14, "elo": 1600.2, "qb": "Patrick Mahomes", "ajuste": 68}
+    {"season": 2026, "week": 14, "elo": 1600.2, "qb": "Patrick Mahomes", "ajuste": 68},
+    {"season": 2026, "week": 15, "elo": 1569.3, "qb": "Patrick Mahomes", "ajuste": 52}
   ],
   "LA": [
     {"season": 2005, "week": 1, "elo": 1487.9, "qb": "Marc Bulger", "ajuste": -4},
@@ -8166,7 +8167,8 @@
     {"season": 2026, "week": 10, "elo": 1571.2, "qb": "Drake Maye", "ajuste": 41},
     {"season": 2026, "week": 12, "elo": 1563.1, "qb": "Drake Maye", "ajuste": 26},
     {"season": 2026, "week": 13, "elo": 1468.4, "qb": "Tommy DeVito", "ajuste": -81},
-    {"season": 2026, "week": 14, "elo": 1475.4, "qb": "Tommy DeVito", "ajuste": -66}
+    {"season": 2026, "week": 14, "elo": 1475.4, "qb": "Tommy DeVito", "ajuste": -66},
+    {"season": 2026, "week": 15, "elo": 1467.5, "qb": "Tommy DeVito", "ajuste": -90}
   ],
   "NO": [
     {"season": 2005, "week": 1, "elo": 1506.2, "qb": "Aaron Brooks", "ajuste": -6},

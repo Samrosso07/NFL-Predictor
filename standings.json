@@ -3,8 +3,8 @@
     "abbr": "BUF",
     "conf": "AFC",
     "div": "East",
-    "w": 14.1,
-    "l": 2.9,
+    "w": 14.2,
+    "l": 2.8,
     "po_pct": 100.0
   },
   {
@@ -19,9 +19,9 @@
     "abbr": "NE",
     "conf": "AFC",
     "div": "East",
-    "w": 8.8,
-    "l": 8.2,
-    "po_pct": 51.5
+    "w": 9.7,
+    "l": 7.3,
+    "po_pct": 81.7
   },
   {
     "abbr": "NYJ",
@@ -29,7 +29,7 @@
     "div": "East",
     "w": 6.0,
     "l": 11.0,
-    "po_pct": 0.1
+    "po_pct": 0.0
   },
   {
     "abbr": "BAL",
@@ -45,7 +45,7 @@
     "div": "North",
     "w": 11.1,
     "l": 5.9,
-    "po_pct": 97.2
+    "po_pct": 95.7
   },
   {
     "abbr": "CLE",
@@ -53,15 +53,15 @@
     "div": "North",
     "w": 9.4,
     "l": 7.6,
-    "po_pct": 60.4
+    "po_pct": 48.8
   },
   {
     "abbr": "PIT",
     "conf": "AFC",
     "div": "North",
-    "w": 10.1,
-    "l": 6.9,
-    "po_pct": 91.5
+    "w": 9.8,
+    "l": 7.2,
+    "po_pct": 76.7
   },
   {
     "abbr": "HOU",
@@ -91,8 +91,8 @@
     "abbr": "TEN",
     "conf": "AFC",
     "div": "South",
-    "w": 4.3,
-    "l": 12.7,
+    "w": 4.4,
+    "l": 12.6,
     "po_pct": 0.0
   },
   {
@@ -107,9 +107,9 @@
     "abbr": "KC",
     "conf": "AFC",
     "div": "West",
-    "w": 11.7,
-    "l": 5.3,
-    "po_pct": 99.3
+    "w": 10.8,
+    "l": 6.2,
+    "po_pct": 97.2
   },
   {
     "abbr": "LV",
@@ -117,7 +117,7 @@
     "div": "West",
     "w": 6.1,
     "l": 10.9,
-    "po_pct": 0.1
+    "po_pct": 0.0
   },
   {
     "abbr": "LAC",
@@ -141,7 +141,7 @@
     "div": "East",
     "w": 9.6,
     "l": 7.4,
-    "po_pct": 91.1
+    "po_pct": 91.4
   },
   {
     "abbr": "PHI",
@@ -157,7 +157,7 @@
     "div": "East",
     "w": 7.6,
     "l": 9.4,
-    "po_pct": 8.9
+    "po_pct": 8.6
   },
   {
     "abbr": "CHI",
@@ -173,7 +173,7 @@
     "div": "North",
     "w": 12.7,
     "l": 4.3,
-    "po_pct": 99.3
+    "po_pct": 99.2
   },
   {
     "abbr": "GB",
@@ -181,46 +181,46 @@
     "div": "North",
     "w": 9.5,
     "l": 7.5,
-    "po_pct": 20.9
+    "po_pct": 20.2
   },
   {
     "abbr": "MIN",
     "conf": "NFC",
     "div": "North",
-    "w": 11.9,
-    "l": 5.1,
+    "w": 12.0,
+    "l": 5.0,
     "po_pct": 99.0
   },
   {
     "abbr": "ATL",
     "conf": "NFC",
     "div": "South",
-    "w": 5.6,
-    "l": 11.4,
+    "w": 5.3,
+    "l": 11.7,
     "po_pct": 0.0
   },
   {
     "abbr": "CAR",
     "conf": "NFC",
     "div": "South",
-    "w": 9.7,
-    "l": 7.3,
+    "w": 9.9,
+    "l": 7.1,
     "po_pct": 100.0
   },
   {
     "abbr": "NO",
     "conf": "NFC",
     "div": "South",
-    "w": 5.6,
-    "l": 11.4,
+    "w": 5.7,
+    "l": 11.3,
     "po_pct": 0.0
   },
   {
     "abbr": "TB",
     "conf": "NFC",
     "div": "South",
-    "w": 6.2,
-    "l": 10.8,
+    "w": 6.3,
+    "l": 10.7,
     "po_pct": 0.0
   },
   {
@@ -237,14 +237,14 @@
     "div": "West",
     "w": 9.5,
     "l": 7.5,
-    "po_pct": 19.3
+    "po_pct": 19.8
   },
   {
     "abbr": "SF",
     "conf": "NFC",
     "div": "West",
-    "w": 15.3,
-    "l": 1.7,
+    "w": 15.4,
+    "l": 1.6,
     "po_pct": 100.0
   },
   {
@@ -253,6 +253,6 @@
     "div": "West",
     "w": 10.6,
     "l": 6.4,
-    "po_pct": 62.3
+    "po_pct": 62.8
   }
 ]
