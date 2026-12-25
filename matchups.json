@@ -2275,10 +2275,10 @@
       "away": "HOU",
       "homePct": 44,
       "awayPct": 56,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
+      "jugado": true,
+      "homeScore": 13.0,
+      "awayScore": 17.0,
+      "acierto": true
     },
     {
       "home": "CHI",
@@ -2443,6 +2443,26 @@
       "acierto": null
     },
     {
+      "home": "JAX",
+      "away": "WAS",
+      "homePct": 72,
+      "awayPct": 28,
+      "jugado": false,
+      "homeScore": null,
+      "awayScore": null,
+      "acierto": null
+    },
+    {
+      "home": "LAC",
+      "away": "KC",
+      "homePct": 41,
+      "awayPct": 59,
+      "jugado": false,
+      "homeScore": null,
+      "awayScore": null,
+      "acierto": null
+    },
+    {
       "home": "ATL",
       "away": "NO",
       "homePct": 57,
@@ -2483,40 +2503,10 @@
       "acierto": null
     },
     {
-      "home": "JAX",
-      "away": "WAS",
-      "homePct": 72,
-      "awayPct": 28,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
-    },
-    {
-      "home": "LAC",
-      "away": "KC",
-      "homePct": 41,
-      "awayPct": 59,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
-    },
-    {
       "home": "MIA",
       "away": "BUF",
       "homePct": 18,
       "awayPct": 82,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
-    },
-    {
-      "home": "NE",
-      "away": "DEN",
-      "homePct": 39,
-      "awayPct": 61,
       "jugado": false,
       "homeScore": null,
       "awayScore": null,
@@ -2583,10 +2573,20 @@
       "acierto": null
     },
     {
+      "home": "NE",
+      "away": "DEN",
+      "homePct": 39,
+      "awayPct": 61,
+      "jugado": false,
+      "homeScore": null,
+      "awayScore": null,
+      "acierto": null
+    },
+    {
       "home": "GB",
       "away": "HOU",
-      "homePct": 67,
-      "awayPct": 33,
+      "homePct": 66,
+      "awayPct": 34,
       "jugado": false,
       "homeScore": null,
       "awayScore": null,
@@ -2667,8 +2667,8 @@
     {
       "home": "HOU",
       "away": "TEN",
-      "homePct": 70,
-      "awayPct": 30,
+      "homePct": 71,
+      "awayPct": 29,
       "jugado": false,
       "homeScore": null,
       "awayScore": null,
@@ -2737,8 +2737,8 @@
     {
       "home": "NYG",
       "away": "PHI",
-      "homePct": 62,
-      "awayPct": 38,
+      "homePct": 63,
+      "awayPct": 37,
       "jugado": false,
       "homeScore": null,
       "awayScore": null,

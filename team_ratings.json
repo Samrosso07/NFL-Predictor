@@ -4814,7 +4814,8 @@
     {"season": 2026, "week": 12, "elo": 1571.1, "qb": "C.J. Stroud", "ajuste": 46},
     {"season": 2026, "week": 13, "elo": 1562.5, "qb": "C.J. Stroud", "ajuste": 47},
     {"season": 2026, "week": 14, "elo": 1545.4, "qb": "C.J. Stroud", "ajuste": 40},
-    {"season": 2026, "week": 15, "elo": 1529.3, "qb": "C.J. Stroud", "ajuste": 35}
+    {"season": 2026, "week": 15, "elo": 1529.3, "qb": "C.J. Stroud", "ajuste": 35},
+    {"season": 2026, "week": 16, "elo": 1527.9, "qb": "C.J. Stroud", "ajuste": 25}
   ],
   "IND": [
     {"season": 2005, "week": 1, "elo": 1507.8, "qb": "Peyton Manning", "ajuste": -4},
@@ -9658,7 +9659,8 @@
     {"season": 2026, "week": 12, "elo": 1424.9, "qb": "Joe Milton III", "ajuste": -84},
     {"season": 2026, "week": 13, "elo": 1437.5, "qb": "Joe Milton III", "ajuste": -60},
     {"season": 2026, "week": 14, "elo": 1417.9, "qb": "Joe Milton III", "ajuste": -66},
-    {"season": 2026, "week": 15, "elo": 1396.4, "qb": "Joe Milton III", "ajuste": -81}
+    {"season": 2026, "week": 15, "elo": 1396.4, "qb": "Joe Milton III", "ajuste": -81},
+    {"season": 2026, "week": 16, "elo": 1400.7, "qb": "Joe Milton III", "ajuste": -68}
   ],
   "PIT": [
     {"season": 2005, "week": 1, "elo": 1502.6, "qb": "Ben Roethlisberger", "ajuste": -6},

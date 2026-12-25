@@ -530,3 +530,5 @@ season,week,season_type,game_id,player_id,player_display_name,team,completions,a
 2026,15,REG,2026_15_NYJ_ARI,00-0041056,Cade Klubnik,NYJ,2,2,42,1,0,0,0,0,0
 2026,15,REG,2026_15_NYJ_ARI,00-0041561,Carson Beck,ARI,13,22,151,2,1,0,1,5,0
 2026,15,REG,2026_15_DEN_LV,00-0041562,Fernando Mendoza,LV,17,24,224,2,1,5,4,70,1
+2026,16,REG,2026_16_HOU_PHI,00-0038400,Tanner McKee,PHI,14,26,119,0,0,3,1,5,0
+2026,16,REG,2026_16_HOU_PHI,00-0039163,C.J. Stroud,HOU,16,28,114,2,0,0,5,15,0
