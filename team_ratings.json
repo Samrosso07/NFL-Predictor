@@ -364,7 +364,8 @@
     {"season": 2026, "week": 11, "elo": 1344.8, "qb": "Josh Johnson", "ajuste": -71},
     {"season": 2026, "week": 12, "elo": 1340.0, "qb": "Josh Johnson", "ajuste": -69},
     {"season": 2026, "week": 13, "elo": 1333.3, "qb": "Kedon Slovis", "ajuste": -87},
-    {"season": 2026, "week": 15, "elo": 1335.0, "qb": "Kedon Slovis", "ajuste": -76}
+    {"season": 2026, "week": 15, "elo": 1335.0, "qb": "Kedon Slovis", "ajuste": -76},
+    {"season": 2026, "week": 16, "elo": 1319.5, "qb": "Kedon Slovis", "ajuste": -85}
   ],
   "ATL": [
     {"season": 2005, "week": 1, "elo": 1503.9, "qb": "Michael Vick", "ajuste": -4},
@@ -731,7 +732,8 @@
     {"season": 2026, "week": 12, "elo": 1437.1, "qb": "Michael Penix Jr.", "ajuste": -29},
     {"season": 2026, "week": 13, "elo": 1423.2, "qb": "Michael Penix Jr.", "ajuste": -36},
     {"season": 2026, "week": 14, "elo": 1428.5, "qb": "Andy Dalton", "ajuste": -23},
-    {"season": 2026, "week": 15, "elo": 1444.6, "qb": "Andy Dalton", "ajuste": -21}
+    {"season": 2026, "week": 15, "elo": 1444.6, "qb": "Andy Dalton", "ajuste": -21},
+    {"season": 2026, "week": 16, "elo": 1375.9, "qb": "Daniel Jones", "ajuste": -79}
   ],
   "BAL": [
     {"season": 2005, "week": 1, "elo": 1484.1, "qb": "Kyle Boller", "ajuste": -4},
@@ -1113,7 +1115,8 @@
     {"season": 2026, "week": 11, "elo": 1440.5, "qb": "Jacoby Brissett", "ajuste": -28},
     {"season": 2026, "week": 12, "elo": 1440.5, "qb": "Jacoby Brissett", "ajuste": -22},
     {"season": 2026, "week": 14, "elo": 1439.3, "qb": "Jacoby Brissett", "ajuste": -11},
-    {"season": 2026, "week": 15, "elo": 1447.2, "qb": "Jacoby Brissett", "ajuste": -7}
+    {"season": 2026, "week": 15, "elo": 1447.2, "qb": "Jacoby Brissett", "ajuste": -7},
+    {"season": 2026, "week": 16, "elo": 1445.3, "qb": "Jacoby Brissett", "ajuste": -18}
   ],
   "BUF": [
     {"season": 2005, "week": 1, "elo": 1493.1, "qb": "J.P. Losman", "ajuste": -15},
@@ -1855,7 +1858,8 @@
     {"season": 2026, "week": 12, "elo": 1483.6, "qb": "Bryce Young", "ajuste": -10},
     {"season": 2026, "week": 13, "elo": 1491.4, "qb": "Bryce Young", "ajuste": 3},
     {"season": 2026, "week": 14, "elo": 1501.8, "qb": "Bryce Young", "ajuste": 8},
-    {"season": 2026, "week": 15, "elo": 1524.0, "qb": "Bryce Young", "ajuste": 20}
+    {"season": 2026, "week": 15, "elo": 1524.0, "qb": "Bryce Young", "ajuste": 20},
+    {"season": 2026, "week": 16, "elo": 1561.0, "qb": "Bryce Young", "ajuste": 48}
   ],
   "CHI": [
     {"season": 2005, "week": 1, "elo": 1485.8, "qb": "Kyle Orton", "ajuste": -6},
@@ -2954,7 +2958,8 @@
     {"season": 2026, "week": 12, "elo": 1464.1, "qb": "Deshaun Watson", "ajuste": -30},
     {"season": 2026, "week": 13, "elo": 1436.1, "qb": "Shedeur Sanders", "ajuste": -72},
     {"season": 2026, "week": 14, "elo": 1465.0, "qb": "Shedeur Sanders", "ajuste": -50},
-    {"season": 2026, "week": 15, "elo": 1470.8, "qb": "Shedeur Sanders", "ajuste": -35}
+    {"season": 2026, "week": 15, "elo": 1470.8, "qb": "Shedeur Sanders", "ajuste": -35},
+    {"season": 2026, "week": 16, "elo": 1455.8, "qb": "Shedeur Sanders", "ajuste": -41}
   ],
   "DAL": [
     {"season": 2005, "week": 1, "elo": 1508.1, "qb": "Drew Bledsoe", "ajuste": -4},
@@ -6694,7 +6699,8 @@
     {"season": 2026, "week": 12, "elo": 1360.4, "qb": "DJ Uiagalelei", "ajuste": -93},
     {"season": 2026, "week": 13, "elo": 1397.4, "qb": "Justin Herbert", "ajuste": -48},
     {"season": 2026, "week": 14, "elo": 1398.3, "qb": "Justin Herbert", "ajuste": -58},
-    {"season": 2026, "week": 15, "elo": 1415.3, "qb": "Justin Herbert", "ajuste": -36}
+    {"season": 2026, "week": 15, "elo": 1415.3, "qb": "Justin Herbert", "ajuste": -36},
+    {"season": 2026, "week": 16, "elo": 1434.1, "qb": "Justin Herbert", "ajuste": -27}
   ],
   "LV": [
     {"season": 2005, "week": 1, "elo": 1491.8, "qb": "Kerry Collins", "ajuste": 0},
@@ -7414,7 +7420,8 @@
     {"season": 2026, "week": 12, "elo": 1327.6, "qb": "Kyle McCord", "ajuste": -104},
     {"season": 2026, "week": 13, "elo": 1328.7, "qb": "Kyle McCord", "ajuste": -101},
     {"season": 2026, "week": 14, "elo": 1325.1, "qb": "Kyle McCord", "ajuste": -100},
-    {"season": 2026, "week": 15, "elo": 1331.6, "qb": "Kyle McCord", "ajuste": -90}
+    {"season": 2026, "week": 15, "elo": 1331.6, "qb": "Kyle McCord", "ajuste": -90},
+    {"season": 2026, "week": 16, "elo": 1326.0, "qb": "Kyle McCord", "ajuste": -87}
   ],
   "MIN": [
     {"season": 2005, "week": 1, "elo": 1481.7, "qb": "Daunte Culpepper", "ajuste": -6},
@@ -8177,7 +8184,8 @@
     {"season": 2026, "week": 12, "elo": 1563.1, "qb": "Drake Maye", "ajuste": 26},
     {"season": 2026, "week": 13, "elo": 1468.4, "qb": "Tommy DeVito", "ajuste": -81},
     {"season": 2026, "week": 14, "elo": 1475.4, "qb": "Tommy DeVito", "ajuste": -66},
-    {"season": 2026, "week": 15, "elo": 1467.5, "qb": "Tommy DeVito", "ajuste": -90}
+    {"season": 2026, "week": 15, "elo": 1467.5, "qb": "Tommy DeVito", "ajuste": -90},
+    {"season": 2026, "week": 16, "elo": 1470.2, "qb": "Tommy DeVito", "ajuste": -77}
   ],
   "NO": [
     {"season": 2005, "week": 1, "elo": 1506.2, "qb": "Aaron Brooks", "ajuste": -6},
@@ -8551,7 +8559,8 @@
     {"season": 2026, "week": 12, "elo": 1436.7, "qb": "Tyler Shough", "ajuste": 0},
     {"season": 2026, "week": 13, "elo": 1387.3, "qb": "Spencer Rattler", "ajuste": -41},
     {"season": 2026, "week": 14, "elo": 1373.8, "qb": "Spencer Rattler", "ajuste": -50},
-    {"season": 2026, "week": 15, "elo": 1399.5, "qb": "Spencer Rattler", "ajuste": -38}
+    {"season": 2026, "week": 15, "elo": 1399.5, "qb": "Spencer Rattler", "ajuste": -38},
+    {"season": 2026, "week": 16, "elo": 1407.7, "qb": "Spencer Rattler", "ajuste": -36}
   ],
   "NYG": [
     {"season": 2005, "week": 1, "elo": 1504.1, "qb": "Eli Manning", "ajuste": -4},
@@ -9286,7 +9295,8 @@
     {"season": 2026, "week": 11, "elo": 1378.5, "qb": "Geno Smith", "ajuste": -40},
     {"season": 2026, "week": 12, "elo": 1403.9, "qb": "Geno Smith", "ajuste": -25},
     {"season": 2026, "week": 14, "elo": 1404.8, "qb": "Geno Smith", "ajuste": -17},
-    {"season": 2026, "week": 15, "elo": 1412.5, "qb": "Geno Smith", "ajuste": -20}
+    {"season": 2026, "week": 15, "elo": 1412.5, "qb": "Geno Smith", "ajuste": -20},
+    {"season": 2026, "week": 16, "elo": 1430.4, "qb": "Geno Smith", "ajuste": -12}
   ],
   "PHI": [
     {"season": 2005, "week": 1, "elo": 1487.5, "qb": "Donovan McNabb", "ajuste": -4},
@@ -10049,7 +10059,8 @@
     {"season": 2026, "week": 12, "elo": 1516.0, "qb": "Mason Rudolph", "ajuste": -33},
     {"season": 2026, "week": 13, "elo": 1532.5, "qb": "Mason Rudolph", "ajuste": -26},
     {"season": 2026, "week": 14, "elo": 1528.8, "qb": "Mason Rudolph", "ajuste": -22},
-    {"season": 2026, "week": 15, "elo": 1516.6, "qb": "Mason Rudolph", "ajuste": -30}
+    {"season": 2026, "week": 15, "elo": 1516.6, "qb": "Mason Rudolph", "ajuste": -30},
+    {"season": 2026, "week": 16, "elo": 1449.6, "qb": "Will Howard", "ajuste": -88}
   ],
   "SEA": [
     {"season": 2005, "week": 1, "elo": 1483.8, "qb": "Matt Hasselbeck", "ajuste": -8},
@@ -11184,7 +11195,8 @@
     {"season": 2026, "week": 12, "elo": 1414.2, "qb": "Baker Mayfield", "ajuste": -35},
     {"season": 2026, "week": 13, "elo": 1421.2, "qb": "Baker Mayfield", "ajuste": -36},
     {"season": 2026, "week": 14, "elo": 1448.8, "qb": "Baker Mayfield", "ajuste": -21},
-    {"season": 2026, "week": 15, "elo": 1442.9, "qb": "Baker Mayfield", "ajuste": -13}
+    {"season": 2026, "week": 15, "elo": 1442.9, "qb": "Baker Mayfield", "ajuste": -13},
+    {"season": 2026, "week": 16, "elo": 1437.5, "qb": "Baker Mayfield", "ajuste": -29}
   ],
   "TEN": [
     {"season": 2005, "week": 1, "elo": 1486.2, "qb": "Steve McNair", "ajuste": -6},
