@@ -2593,7 +2593,8 @@
     {"season": 2026, "week": 12, "elo": 1632.1, "qb": "Joe Burrow", "ajuste": 139},
     {"season": 2026, "week": 13, "elo": 1612.1, "qb": "Joe Burrow", "ajuste": 132},
     {"season": 2026, "week": 14, "elo": 1593.3, "qb": "Joe Burrow", "ajuste": 105},
-    {"season": 2026, "week": 15, "elo": 1571.3, "qb": "Joe Burrow", "ajuste": 93}
+    {"season": 2026, "week": 15, "elo": 1571.3, "qb": "Joe Burrow", "ajuste": 93},
+    {"season": 2026, "week": 16, "elo": 1571.8, "qb": "Joe Burrow", "ajuste": 86}
   ],
   "CLE": [
     {"season": 2005, "week": 1, "elo": 1481.5, "qb": "Trent Dilfer", "ajuste": -7},
@@ -5196,7 +5197,8 @@
     {"season": 2026, "week": 11, "elo": 1374.8, "qb": "Daniel Jones", "ajuste": -72},
     {"season": 2026, "week": 12, "elo": 1372.8, "qb": "Anthony Richardson", "ajuste": -64},
     {"season": 2026, "week": 14, "elo": 1399.3, "qb": "Anthony Richardson", "ajuste": -50},
-    {"season": 2026, "week": 15, "elo": 1407.6, "qb": "Anthony Richardson", "ajuste": -34}
+    {"season": 2026, "week": 15, "elo": 1407.6, "qb": "Anthony Richardson", "ajuste": -34},
+    {"season": 2026, "week": 16, "elo": 1403.4, "qb": "Anthony Richardson", "ajuste": -31}
   ],
   "JAX": [
     {"season": 2005, "week": 1, "elo": 1500.1, "qb": "Byron Leftwich", "ajuste": -8},
@@ -7780,7 +7782,8 @@
     {"season": 2026, "week": 12, "elo": 1606.8, "qb": "Kirk Cousins", "ajuste": 16},
     {"season": 2026, "week": 13, "elo": 1610.2, "qb": "Kirk Cousins", "ajuste": 14},
     {"season": 2026, "week": 14, "elo": 1629.5, "qb": "Kirk Cousins", "ajuste": 25},
-    {"season": 2026, "week": 15, "elo": 1599.2, "qb": "Kirk Cousins", "ajuste": 7}
+    {"season": 2026, "week": 15, "elo": 1599.2, "qb": "Kirk Cousins", "ajuste": 7},
+    {"season": 2026, "week": 16, "elo": 1582.2, "qb": "Kirk Cousins", "ajuste": 5}
   ],
   "NE": [
     {"season": 2005, "week": 1, "elo": 1508.2, "qb": "Tom Brady", "ajuste": 0},
@@ -11913,6 +11916,7 @@
     {"season": 2026, "week": 12, "elo": 1530.8, "qb": "Jayden Daniels", "ajuste": 48},
     {"season": 2026, "week": 13, "elo": 1514.3, "qb": "Jayden Daniels", "ajuste": 43},
     {"season": 2026, "week": 14, "elo": 1501.8, "qb": "Jayden Daniels", "ajuste": 20},
-    {"season": 2026, "week": 15, "elo": 1484.3, "qb": "Jayden Daniels", "ajuste": 17}
+    {"season": 2026, "week": 15, "elo": 1484.3, "qb": "Jayden Daniels", "ajuste": 17},
+    {"season": 2026, "week": 16, "elo": 1493.2, "qb": "Jayden Daniels", "ajuste": 11}
   ]
 }
