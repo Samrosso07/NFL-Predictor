@@ -2415,10 +2415,10 @@
       "away": "JAX",
       "homePct": 49,
       "awayPct": 51,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
+      "jugado": true,
+      "homeScore": 24.0,
+      "awayScore": 30.0,
+      "acierto": true
     },
     {
       "home": "DET",
@@ -2495,8 +2495,8 @@
     {
       "home": "DAL",
       "away": "NYG",
-      "homePct": 69,
-      "awayPct": 31,
+      "homePct": 67,
+      "awayPct": 33,
       "jugado": false,
       "homeScore": null,
       "awayScore": null,
@@ -2747,8 +2747,8 @@
     {
       "home": "WAS",
       "away": "DAL",
-      "homePct": 57,
-      "awayPct": 43,
+      "homePct": 59,
+      "awayPct": 41,
       "jugado": false,
       "homeScore": null,
       "awayScore": null,

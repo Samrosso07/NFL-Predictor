@@ -3329,7 +3329,8 @@
     {"season": 2026, "week": 11, "elo": 1515.3, "qb": "Dak Prescott", "ajuste": 60},
     {"season": 2026, "week": 12, "elo": 1527.4, "qb": "Dak Prescott", "ajuste": 88},
     {"season": 2026, "week": 13, "elo": 1528.7, "qb": "Dak Prescott", "ajuste": 96},
-    {"season": 2026, "week": 15, "elo": 1500.0, "qb": "Dak Prescott", "ajuste": 75}
+    {"season": 2026, "week": 15, "elo": 1500.0, "qb": "Dak Prescott", "ajuste": 75},
+    {"season": 2026, "week": 16, "elo": 1500.4, "qb": "Dak Prescott", "ajuste": 85}
   ],
   "DEN": [
     {"season": 2005, "week": 1, "elo": 1485.5, "qb": "Jake Plummer", "ajuste": -6},
@@ -5569,7 +5570,8 @@
     {"season": 2026, "week": 12, "elo": 1587.8, "qb": "Trevor Lawrence", "ajuste": 49},
     {"season": 2026, "week": 13, "elo": 1591.7, "qb": "Trevor Lawrence", "ajuste": 61},
     {"season": 2026, "week": 14, "elo": 1575.1, "qb": "Trevor Lawrence", "ajuste": 37},
-    {"season": 2026, "week": 15, "elo": 1575.4, "qb": "Trevor Lawrence", "ajuste": 26}
+    {"season": 2026, "week": 15, "elo": 1575.4, "qb": "Trevor Lawrence", "ajuste": 26},
+    {"season": 2026, "week": 16, "elo": 1593.1, "qb": "Trevor Lawrence", "ajuste": 34}
   ],
   "KC": [
     {"season": 2005, "week": 1, "elo": 1500.7, "qb": "Trent Green", "ajuste": -8},
