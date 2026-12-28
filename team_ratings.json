@@ -5954,7 +5954,8 @@
     {"season": 2026, "week": 12, "elo": 1608.7, "qb": "Patrick Mahomes", "ajuste": 79},
     {"season": 2026, "week": 13, "elo": 1610.9, "qb": "Patrick Mahomes", "ajuste": 70},
     {"season": 2026, "week": 14, "elo": 1600.2, "qb": "Patrick Mahomes", "ajuste": 68},
-    {"season": 2026, "week": 15, "elo": 1569.3, "qb": "Patrick Mahomes", "ajuste": 52}
+    {"season": 2026, "week": 15, "elo": 1569.3, "qb": "Patrick Mahomes", "ajuste": 52},
+    {"season": 2026, "week": 16, "elo": 1571.0, "qb": "Patrick Mahomes", "ajuste": 42}
   ],
   "LA": [
     {"season": 2005, "week": 1, "elo": 1487.9, "qb": "Marc Bulger", "ajuste": -4},
@@ -7059,7 +7060,8 @@
     {"season": 2026, "week": 11, "elo": 1332.7, "qb": "Fernando Mendoza", "ajuste": -98},
     {"season": 2026, "week": 12, "elo": 1359.6, "qb": "Fernando Mendoza", "ajuste": -87},
     {"season": 2026, "week": 14, "elo": 1344.8, "qb": "Fernando Mendoza", "ajuste": -91},
-    {"season": 2026, "week": 15, "elo": 1333.6, "qb": "Fernando Mendoza", "ajuste": -97}
+    {"season": 2026, "week": 15, "elo": 1333.6, "qb": "Fernando Mendoza", "ajuste": -97},
+    {"season": 2026, "week": 16, "elo": 1369.5, "qb": "Fernando Mendoza", "ajuste": -72}
   ],
   "MIA": [
     {"season": 2005, "week": 1, "elo": 1501.9, "qb": "Gus Frerotte", "ajuste": -6},
@@ -10826,7 +10828,8 @@
     {"season": 2026, "week": 12, "elo": 1602.9, "qb": "Mac Jones", "ajuste": 14},
     {"season": 2026, "week": 13, "elo": 1693.5, "qb": "Brock Purdy", "ajuste": 100},
     {"season": 2026, "week": 14, "elo": 1700.3, "qb": "Brock Purdy", "ajuste": 102},
-    {"season": 2026, "week": 15, "elo": 1704.8, "qb": "Brock Purdy", "ajuste": 102}
+    {"season": 2026, "week": 15, "elo": 1704.8, "qb": "Brock Purdy", "ajuste": 102},
+    {"season": 2026, "week": 16, "elo": 1701.0, "qb": "Brock Purdy", "ajuste": 110}
   ],
   "TB": [
     {"season": 2005, "week": 1, "elo": 1505.3, "qb": "Brian Griese", "ajuste": -6},
@@ -11562,7 +11565,8 @@
     {"season": 2026, "week": 12, "elo": 1375.4, "qb": "Cam Ward", "ajuste": -13},
     {"season": 2026, "week": 13, "elo": 1410.2, "qb": "Cam Ward", "ajuste": 10},
     {"season": 2026, "week": 14, "elo": 1422.8, "qb": "Cam Ward", "ajuste": 27},
-    {"season": 2026, "week": 15, "elo": 1434.4, "qb": "Cam Ward", "ajuste": 30}
+    {"season": 2026, "week": 15, "elo": 1434.4, "qb": "Cam Ward", "ajuste": 30},
+    {"season": 2026, "week": 16, "elo": 1428.6, "qb": "Cam Ward", "ajuste": 35}
   ],
   "WAS": [
     {"season": 2005, "week": 1, "elo": 1502.1, "qb": "Patrick Ramsey", "ajuste": -6},

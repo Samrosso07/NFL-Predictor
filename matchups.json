@@ -2395,20 +2395,20 @@
       "away": "TEN",
       "homePct": 48,
       "awayPct": 52,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
+      "jugado": true,
+      "homeScore": 16.0,
+      "awayScore": 10.0,
+      "acierto": false
     },
     {
       "home": "KC",
       "away": "SF",
       "homePct": 37,
       "awayPct": 63,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
+      "jugado": true,
+      "homeScore": 20.0,
+      "awayScore": 9.0,
+      "acierto": false
     },
     {
       "home": "DAL",
@@ -2455,8 +2455,8 @@
     {
       "home": "LAC",
       "away": "KC",
-      "homePct": 43,
-      "awayPct": 57,
+      "homePct": 42,
+      "awayPct": 58,
       "jugado": false,
       "homeScore": null,
       "awayScore": null,
@@ -2535,8 +2535,8 @@
     {
       "home": "TEN",
       "away": "PIT",
-      "homePct": 61,
-      "awayPct": 39,
+      "homePct": 57,
+      "awayPct": 43,
       "jugado": false,
       "homeScore": null,
       "awayScore": null,
@@ -2545,8 +2545,8 @@
     {
       "home": "ARI",
       "away": "LV",
-      "homePct": 54,
-      "awayPct": 46,
+      "homePct": 51,
+      "awayPct": 49,
       "jugado": false,
       "homeScore": null,
       "awayScore": null,
@@ -2565,8 +2565,8 @@
     {
       "home": "SF",
       "away": "PHI",
-      "homePct": 89,
-      "awayPct": 11,
+      "homePct": 87,
+      "awayPct": 13,
       "jugado": false,
       "homeScore": null,
       "awayScore": null,
@@ -2597,8 +2597,8 @@
     {
       "home": "ARI",
       "away": "SF",
-      "homePct": 13,
-      "awayPct": 87,
+      "homePct": 16,
+      "awayPct": 84,
       "jugado": false,
       "homeScore": null,
       "awayScore": null,
@@ -2667,8 +2667,8 @@
     {
       "home": "HOU",
       "away": "TEN",
-      "homePct": 71,
-      "awayPct": 29,
+      "homePct": 74,
+      "awayPct": 26,
       "jugado": false,
       "homeScore": null,
       "awayScore": null,
@@ -2687,8 +2687,8 @@
     {
       "home": "KC",
       "away": "LV",
-      "homePct": 82,
-      "awayPct": 18,
+      "homePct": 81,
+      "awayPct": 19,
       "jugado": false,
       "homeScore": null,
       "awayScore": null,
