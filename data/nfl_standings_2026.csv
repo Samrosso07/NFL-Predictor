@@ -1,18 +1,18 @@
 Equipo,Conferencia,Division,Victorias_Proyectadas,Derrotas_Proyectadas
-BUF,AFC,AFC East,14.7,2.3
 SF,NFC,NFC West,14.7,2.3
+BUF,AFC,AFC East,14.7,2.3
 CHI,NFC,NFC North,13.0,4.0
-DET,NFC,NFC North,12.7,4.3
-JAX,AFC,AFC South,12.4,4.6
+DET,NFC,NFC North,12.9,4.1
 DEN,AFC,AFC West,12.4,4.6
+JAX,AFC,AFC South,12.4,4.6
 CIN,AFC,AFC North,11.5,5.5
 KC,AFC,AFC West,11.4,5.6
 MIN,NFC,NFC North,11.2,5.8
 SEA,NFC,NFC West,11.0,6.0
 CAR,NFC,NFC South,10.3,6.7
-NYG,NFC,NFC East,9.2,6.8
 NE,AFC,AFC East,9.1,7.9
 GB,NFC,NFC North,9.1,7.9
+NYG,NFC,NFC East,9.0,7.0
 LA,NFC,NFC West,9.0,8.0
 CLE,AFC,AFC North,8.9,8.1
 PIT,AFC,AFC North,8.8,7.2
@@ -24,9 +24,9 @@ NYJ,AFC,AFC East,6.5,10.5
 DAL,NFC,NFC East,6.1,10.9
 NO,NFC,NFC South,6.0,11.0
 BAL,AFC,AFC North,5.8,10.2
-IND,AFC,AFC South,4.7,12.3
-ARI,NFC,NFC West,4.7,12.3
 ATL,NFC,NFC South,4.7,12.3
+ARI,NFC,NFC West,4.7,12.3
+IND,AFC,AFC South,4.7,12.3
 PHI,NFC,NFC East,4.5,12.5
 TEN,AFC,AFC South,3.8,13.2
 LAC,AFC,AFC West,3.6,13.4

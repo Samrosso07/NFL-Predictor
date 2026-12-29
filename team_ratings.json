@@ -4067,7 +4067,8 @@
     {"season": 2026, "week": 12, "elo": 1593.3, "qb": "Jared Goff", "ajuste": 48},
     {"season": 2026, "week": 13, "elo": 1608.3, "qb": "Jared Goff", "ajuste": 56},
     {"season": 2026, "week": 14, "elo": 1610.0, "qb": "Jared Goff", "ajuste": 54},
-    {"season": 2026, "week": 15, "elo": 1628.5, "qb": "Jared Goff", "ajuste": 60}
+    {"season": 2026, "week": 15, "elo": 1628.5, "qb": "Jared Goff", "ajuste": 60},
+    {"season": 2026, "week": 16, "elo": 1632.2, "qb": "Jared Goff", "ajuste": 60}
   ],
   "GB": [
     {"season": 2005, "week": 1, "elo": 1487.1, "qb": "Brett Favre", "ajuste": -5},
@@ -8935,7 +8936,8 @@
     {"season": 2026, "week": 12, "elo": 1439.3, "qb": "J.J. McCarthy", "ajuste": -60},
     {"season": 2026, "week": 13, "elo": 1441.9, "qb": "J.J. McCarthy", "ajuste": -52},
     {"season": 2026, "week": 14, "elo": 1433.2, "qb": "J.J. McCarthy", "ajuste": -56},
-    {"season": 2026, "week": 15, "elo": 1432.1, "qb": "J.J. McCarthy", "ajuste": -67}
+    {"season": 2026, "week": 15, "elo": 1432.1, "qb": "J.J. McCarthy", "ajuste": -67},
+    {"season": 2026, "week": 16, "elo": 1435.2, "qb": "J.J. McCarthy", "ajuste": -60}
   ],
   "NYJ": [
     {"season": 2005, "week": 1, "elo": 1484.3, "qb": "Chad Pennington", "ajuste": -8},

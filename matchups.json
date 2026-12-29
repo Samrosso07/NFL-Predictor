@@ -2425,10 +2425,10 @@
       "away": "NYG",
       "homePct": 81,
       "awayPct": 19,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
+      "jugado": true,
+      "homeScore": 17.0,
+      "awayScore": 10.0,
+      "acierto": true
     }
   ],
   "17": [
@@ -2555,8 +2555,8 @@
     {
       "home": "CHI",
       "away": "DET",
-      "homePct": 59,
-      "awayPct": 41,
+      "homePct": 58,
+      "awayPct": 42,
       "jugado": false,
       "homeScore": null,
       "awayScore": null,
@@ -2657,8 +2657,8 @@
     {
       "home": "GB",
       "away": "DET",
-      "homePct": 51,
-      "awayPct": 49,
+      "homePct": 50,
+      "awayPct": 50,
       "jugado": false,
       "homeScore": null,
       "awayScore": null,
