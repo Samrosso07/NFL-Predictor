@@ -2437,10 +2437,10 @@
       "away": "BAL",
       "homePct": 77,
       "awayPct": 23,
-      "jugado": false,
-      "homeScore": null,
-      "awayScore": null,
-      "acierto": null
+      "jugado": true,
+      "homeScore": 37.0,
+      "awayScore": 30.0,
+      "acierto": true
     },
     {
       "home": "JAX",
@@ -2607,8 +2607,8 @@
     {
       "home": "BAL",
       "away": "PIT",
-      "homePct": 60,
-      "awayPct": 40,
+      "homePct": 61,
+      "awayPct": 39,
       "jugado": false,
       "homeScore": null,
       "awayScore": null,
@@ -2637,8 +2637,8 @@
     {
       "home": "CIN",
       "away": "CLE",
-      "homePct": 75,
-      "awayPct": 25,
+      "homePct": 77,
+      "awayPct": 23,
       "jugado": false,
       "homeScore": null,
       "awayScore": null,

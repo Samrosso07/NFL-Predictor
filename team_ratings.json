@@ -1116,7 +1116,8 @@
     {"season": 2026, "week": 12, "elo": 1440.5, "qb": "Jacoby Brissett", "ajuste": -22},
     {"season": 2026, "week": 14, "elo": 1439.3, "qb": "Jacoby Brissett", "ajuste": -11},
     {"season": 2026, "week": 15, "elo": 1447.2, "qb": "Jacoby Brissett", "ajuste": -7},
-    {"season": 2026, "week": 16, "elo": 1445.3, "qb": "Jacoby Brissett", "ajuste": -18}
+    {"season": 2026, "week": 16, "elo": 1445.3, "qb": "Jacoby Brissett", "ajuste": -18},
+    {"season": 2026, "week": 17, "elo": 1433.3, "qb": "Jacoby Brissett", "ajuste": -26}
   ],
   "BUF": [
     {"season": 2005, "week": 1, "elo": 1493.1, "qb": "J.P. Losman", "ajuste": -15},
@@ -2598,7 +2599,8 @@
     {"season": 2026, "week": 13, "elo": 1612.1, "qb": "Joe Burrow", "ajuste": 132},
     {"season": 2026, "week": 14, "elo": 1593.3, "qb": "Joe Burrow", "ajuste": 105},
     {"season": 2026, "week": 15, "elo": 1571.3, "qb": "Joe Burrow", "ajuste": 93},
-    {"season": 2026, "week": 16, "elo": 1571.8, "qb": "Joe Burrow", "ajuste": 86}
+    {"season": 2026, "week": 16, "elo": 1571.8, "qb": "Joe Burrow", "ajuste": 86},
+    {"season": 2026, "week": 17, "elo": 1584.6, "qb": "Joe Burrow", "ajuste": 94}
   ],
   "CLE": [
     {"season": 2005, "week": 1, "elo": 1481.5, "qb": "Trent Dilfer", "ajuste": -7},
